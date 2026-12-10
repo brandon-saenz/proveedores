@@ -1,363 +1,186 @@
 <?php
 require_once(APP . '/vistas/inc/encabezado.php');
+
+$tipo = $_SESSION['login_tipo']; // 1 Física, 2 Moral, 3 Contratista
+
+// [clave, título, descripción, icono]
+$grupos = array();
+$grupos['Datos de la empresa'] = array(
+	array('principales', 'Perfil de proveedor', 'Datos generales y de contacto', 'la-id-card'),
+	array('logo', 'Logo de la empresa', 'Imagen que te identifica', 'la-image'),
+	array('referencias', $tipo == 3 ? 'Recomendaciones comerciales' : 'Referencias comerciales', 'Clientes que respaldan tu trabajo', 'la-handshake'),
+	array('certificaciones', 'Certificaciones', 'Acreditaciones vigentes', 'la-certificate'),
+);
+
+$docs = array(
+	$tipo == 1
+		? array('ine', 'Identificación Oficial', 'Del proveedor', 'la-address-card')
+		: array('iorl', 'Identificación del Representante Legal', 'Identificación oficial', 'la-address-card'),
+	array('csf', 'Constancia de Situación Fiscal', $tipo == 1 ? 'Persona Física o Actividad Empresarial' : 'Persona Moral', 'la-file-invoice'),
+	array('cdd', 'Comprobante de Domicilio', 'Recibo de servicios', 'la-home'),
+	array('edocta', 'Estado de Cuenta Bancario', 'Carátula para comprobar cuenta y CLABE', 'la-university'),
+	array('opcs', 'Opinión de Cumplimiento', 'Opinión positiva emitida por el SAT', 'la-check-circle'),
+);
+if ($tipo == 2 || $tipo == 3) {
+	$docs[] = array('ac', 'Acta Constitutiva', 'Documento de la sociedad', 'la-landmark');
+	$docs[] = array('pnrl', 'Poder Notarial', 'Del Representante Legal', 'la-gavel');
+}
+$grupos['Documentos legales y fiscales'] = $docs;
+
+if ($tipo == 3) {
+	$grupos['Requisitos de contratista'] = array(
+		array('upp', 'Pagos provisionales', 'Último pago de ISR, IVA y retención de sueldos y salarios', 'la-receipt'),
+		array('eoss', 'Seguro Social (IMSS)', 'Comprobante de pago (outsourcing) y lista de personal registrado', 'la-users'),
+		array('repse', 'REPSE', 'Registro de servicios especializados', 'la-clipboard-check'),
+		array('recom_sec_cons', 'Recomendaciones de construcción', 'Dentro del sector', 'la-hard-hat'),
+		array('cat_trab_prev', 'Catálogo de trabajos', 'Proyectos realizados', 'la-folder-open'),
+	);
+}
+
+$firmas = array();
+if ($tipo == 3) {
+	$firmas[] = array('firma_conform', 'Firma de conformidad', 'Aceptación de requisitos', 'la-signature');
+	$firmas[] = array('firma_reg_disen', 'Reglas de Diseño', 'Firma del Reglamento de Construcción', 'la-drafting-compass');
+}
+$firmas[] = array('ce', 'Código de ética', 'Aceptar de conformidad', 'la-balance-scale');
+$grupos['Conformidad'] = $firmas;
+
+$total = 0;
+$listos = 0;
+$siguiente = null;
+foreach ($grupos as $items) {
+	foreach ($items as $i) {
+		$total++;
+		if (isset($datos[$i[0]]) && $datos[$i[0]] == 1) $listos++;
+		elseif ($siguiente === null) $siguiente = $i;
+	}
+}
+
+// Status del proveedor: [etiqueta, color, mensaje]
+if ($datos['status'] == 3) {
+	$st = array('Autorizado', 'success', 'Ya puedes cargar los archivos PDF y XML de tus facturas.');
+} elseif ($datos['status'] == 2) {
+	$st = array('Revisado', 'primary', 'Falta la firma de autorización para que puedas cargar facturas.');
+} elseif ($datos['status'] == 1 && $datos['porcentaje'] == 100) {
+	$st = array('En revisión', 'info', 'Estamos revisando tu información. Al terminar podrás subir tus facturas.');
+} else {
+	$st = array('Pendiente', 'warning', 'Completa tu expediente para activarte como proveedor.');
+}
+
+// Fecha en español y días restantes
+$fecha = isset($datos['fechaVencimiento']) ? $datos['fechaVencimiento'] : '';
+$ts = strtotime(preg_replace('/\b(del|de)\b/', '', $fecha));
+$dias = $ts ? (int) floor(($ts - strtotime('today')) / 86400) : null;
+$fecha = strtr($fecha, array(
+	'Monday'=>'lunes','Tuesday'=>'martes','Wednesday'=>'miércoles','Thursday'=>'jueves','Friday'=>'viernes','Saturday'=>'sábado','Sunday'=>'domingo',
+	'January'=>'enero','February'=>'febrero','March'=>'marzo','April'=>'abril','May'=>'mayo','June'=>'junio','July'=>'julio','August'=>'agosto','September'=>'septiembre','October'=>'octubre','November'=>'noviembre','December'=>'diciembre'
+));
 ?>
 
-<?php
-if ($datos['porcentaje'] == 100) {
-?>
-<div class="row">
-	<div class="col-md-12 text-center">
-		<div class="card card-custom gutter-b card-stretch">
-			<div class="card-body">
-				<p class="m-0">Estimado proveedor, con el siguiente botón podrás descargar tu expediente con toda tu información en formato PDF.</p><br />
-                <a href="<?php echo STASIS; ?>/perfil/pdf/<?php echo $_SESSION['login_uniqueid']; ?>" class="btn btn-primary mr-2"><i class="fa fa-download"></i> Descargar Expediente PDF</a>
+<style>
+.exp-hero{border-top:4px solid #1f3a5f}
+.exp-num{font-size:1.9rem;font-weight:700;color:#1f3a5f;line-height:1}
+.exp-item{display:flex;align-items:center;height:100%;padding:1.25rem;background:#fff;border:1px solid #e4e8f1;border-radius:.85rem;transition:border-color .15s,box-shadow .15s}
+.exp-item:hover,.exp-item:focus{border-color:#3f73b5;box-shadow:0 8px 24px rgba(31,58,95,.12)}
+.exp-icon{flex:0 0 48px;height:48px;border-radius:.75rem;display:flex;align-items:center;justify-content:center;background:#fff4de}
+.exp-icon i{font-size:1.8rem;color:#c98500}
+.exp-ok .exp-icon{background:#e3f8f5}
+.exp-ok .exp-icon i{color:#0f9d92}
+</style>
+
+<div class="card card-custom gutter-b exp-hero">
+	<div class="card-body">
+		<div class="row align-items-center">
+			<div class="col-lg-3">
+				<div id="porcentaje-cumplimiento" style="height: 200px"></div>
+			</div>
+			<div class="col-lg-6">
+				<span class="label label-inline label-lg label-light-<?php echo $st[1]; ?> font-weight-bolder mb-3"><?php echo $st[0]; ?></span>
+				<h2 class="font-weight-bolder text-dark mb-2">Tu expediente de proveedor</h2>
+				<p class="text-muted font-size-lg mb-5"><?php echo $st[2]; ?></p>
+				<?php if ($datos['porcentaje'] == 100) { ?>
+					<a href="<?php echo STASIS; ?>/perfil/pdf/<?php echo $_SESSION['login_uniqueid']; ?>" class="btn btn-primary font-weight-bolder"><i class="la la-download"></i> Descargar expediente PDF</a>
+				<?php } elseif ($siguiente) { ?>
+					<a href="<?php echo STASIS; ?>/perfil/datos/<?php echo $siguiente[0]; ?>" class="btn btn-primary font-weight-bolder"><i class="la la-arrow-circle-right"></i> Continuar con: <?php echo $siguiente[1]; ?></a>
+				<?php } ?>
+			</div>
+			<div class="col-lg-3 mt-6 mt-lg-0">
+				<div class="d-flex justify-content-around text-center mb-5">
+					<div><div class="exp-num"><?php echo $listos; ?></div><span class="text-muted">Completados</span></div>
+					<div><div class="exp-num"><?php echo $total - $listos; ?></div><span class="text-muted">Pendientes</span></div>
+				</div>
+				<?php if ($datos['porcentaje'] != 100 && $fecha != '') { ?>
+				<div class="bg-light-warning rounded p-4 text-center">
+					<?php if ($dias !== null) { ?>
+					<div class="font-weight-bolder font-size-h5 text-dark">
+						<?php echo $dias < 0 ? 'Plazo vencido' : ($dias == 0 ? 'Vence hoy' : ($dias == 1 ? 'Queda 1 día' : "Quedan $dias días")); ?>
+					</div>
+					<?php } ?>
+					<span class="text-dark-50">Fecha límite: <?php echo $fecha; ?></span>
+				</div>
+				<?php } ?>
 			</div>
 		</div>
 	</div>
 </div>
-<?php
-}
-?>
 
+<?php if ($tipo == 3) { ?>
+<div class="alert alert-custom alert-light-primary gutter-b" role="alert">
+	<div class="alert-icon"><i class="la la-info-circle"></i></div>
+	<div class="alert-text">Por darte de alta como <b>Contratista de Proyectos y Obras</b>, descarga y lee la <a class="font-weight-bolder" href="<?php echo STASIS; ?>/data/privada/Solicitud_de_Requisitos_a_Contratistas.docx" target="_blank">Solicitud de Requisitos a Contratistas</a>.</div>
+</div>
+<?php } ?>
+
+<div class="d-flex justify-content-end mb-2">
+	<div class="btn-group" id="exp-filtro" role="group" aria-label="Filtrar requisitos">
+		<button type="button" class="btn btn-white active" data-ver="todos">Todos</button>
+		<button type="button" class="btn btn-white" data-ver="0">Pendientes</button>
+		<button type="button" class="btn btn-white" data-ver="1">Completados</button>
+	</div>
+</div>
+
+<?php foreach ($grupos as $nombre => $items) { ?>
+<div class="exp-grupo mb-4">
+	<h4 class="font-weight-bolder text-dark mb-4"><?php echo $nombre; ?></h4>
+	<div class="row">
+		<?php foreach ($items as $i) {
+			$ok = (isset($datos[$i[0]]) && $datos[$i[0]] == 1) ? 1 : 0;
+		?>
+		<div class="col-md-6 col-xl-4 mb-5 exp-col" data-ok="<?php echo $ok; ?>">
+			<a href="<?php echo STASIS; ?>/perfil/datos/<?php echo $i[0]; ?>" class="exp-item <?php if ($ok) echo 'exp-ok'; ?>">
+				<span class="exp-icon mr-4"><i class="la <?php echo $i[3]; ?>"></i></span>
+				<span class="flex-grow-1 mr-3">
+					<span class="d-block font-weight-bolder text-dark font-size-lg"><?php echo $i[1]; ?></span>
+					<span class="d-block text-muted"><?php echo $i[2]; ?></span>
+				</span>
+				<span class="label label-inline font-weight-bold label-light-<?php echo $ok ? 'success' : 'warning'; ?>"><?php echo $ok ? 'Listo' : 'Pendiente'; ?></span>
+			</a>
+		</div>
+		<?php } ?>
+	</div>
+</div>
+<?php } ?>
+
+<script>
+document.getElementById('exp-filtro').addEventListener('click', function (e) {
+	var ver = e.target.getAttribute('data-ver');
+	if (ver === null) return;
+	this.querySelectorAll('button').forEach(function (b) { b.classList.toggle('active', b === e.target); });
+	document.querySelectorAll('.exp-grupo').forEach(function (g) {
+		var visibles = 0;
+		g.querySelectorAll('.exp-col').forEach(function (c) {
+			var mostrar = ver === 'todos' || c.getAttribute('data-ok') === ver;
+			c.style.display = mostrar ? '' : 'none';
+			if (mostrar) visibles++;
+		});
+		g.style.display = visibles ? '' : 'none';
+	});
+});
+</script>
+
+<?php if ($datos['porcentaje'] == 100 && $datos['status'] == 3) { ?>
 <div class="row">
-	<div class="col-md-3 text-center hfit">
-		<div class="card card-custom gutter-b card-stretch">
-			<div class="card-header border-0">
-				<div class="card-title font-weight-bolder text-center" style="margin: 0 auto;">
-					<div class="card-label text-center" style="margin: 0 auto;">Cumplimiento</div>
-				</div>
-			</div>
-			<div class="card-body d-flex flex-column">
-				<div class="flex-grow-1 mt-n12">
-					<div id="porcentaje-cumplimiento" style="height: 200px"></div>
-				</div>
-				<div style="position: relative; margin-top: -25px;">
-
-					<?php
-					if ($datos['status'] == 3) {
-					?>
-
-					<div class="label label-inline label-lg font-weight-bolder label-rounded label-info" style="padding: 25px 5px; width: 100%;">Status de Proveedor:<br /> Autorizado</div>
-					<p class="text-center font-weight-normal font-size-lg mt-5">
-						Has sido autorizado como proveedor, ya puedes cargar los archivos PDF y XML de las facturas.
-				    </p>
-
-					<?php
-					} elseif ($datos['status'] == 2) {
-					?>
-
-					<div class="label label-inline label-lg font-weight-bolder label-rounded label-primary" style="padding: 25px 5px; width: 100%;">Status de Proveedor:<br /> Revisado</div>
-					<p class="text-center font-weight-normal font-size-lg mt-5">
-						Has sido revisado como proveedor, aún está pendiente la firma por parte de autorización para que puedas cargar facturas.
-				    </p>
-
-					<?php
-					} elseif ($datos['status'] == 1 && $datos['porcentaje'] == 100) {
-					?>
-
-					<div class="label label-inline label-lg font-weight-bolder label-rounded label-primary" style="padding: 25px 5px; width: 100%;">Status de Proveedor:<br /> En Revisión</div>
-					<p class="text-center font-weight-normal font-size-lg mt-5">
-						La información enviada está en proceso de revisión. Una vez revisada podrás subir tus facturas a nuestra plataforma.
-				    </p>
-
-				    <?php
-					} else {
-					?>
-
-				    <div class="label label-inline label-lg font-weight-bolder label-rounded label-success" style="padding: 25px 5px; width: 100%;">Status de Proveedor:<br /> Pendiente</div>
-					<p class="text-center font-weight-normal font-size-lg mt-5">
-						Para poder cambiar a status de "Proveedor Activo" deben primero cumplirse todas las tareas pendientes.
-				    </p>
-
-			    	<?php
-				    }
-				    ?>
-
-				</div>
-			</div>
-		</div>
-	</div>
-
-	<div class="col-md-9">
-		<div class="card card-custom gutter-b card-stretch">
-			<div class="card-header border-0">
-				<div class="card-title font-weight-bolder">
-					<div class="card-label">Tareas Pendientes</div>
-				</div>
-			</div>
-			<div class="card-body">
-				<div class="mt-n12">
-
-					<?php if ($datos['porcentaje'] == 100) { ?>
-					<div class="alert alert-success p-5" role="alert">
-					    <p class="m-0"><i class="fa fa-check text-white"></i> Gracias por la información enviada, has cumplido con todos los requerimientos.</p>
-					</div>
-				    <?php } else { ?>
-					<div class="alert alert-warning p-5" role="alert">
-					    <p class="m-0"><i class="fa fa-exclamation-triangle text-white"></i> Fecha de vencimiento para cumplir todos los requerimientos: <?php echo $datos['fechaVencimiento']; ?>.</p>
-					</div>
-				    <?php } ?>
-
-				    <!-- Contratista -->
-					<?php if ($_SESSION['login_tipo'] == 3) { ?>
-				    <p><i class="fa fa-info-circle"></i> Estimado proveedor, por haberte dado de alta en nuestra plataforma como <b>Contratista de Proyectos y Obras</b>, favor de descargar y leer el archivo de <a href="<?php echo STASIS; ?>/data/privada/Solicitud_de_Requisitos_a_Contratistas.docx" target="_blank">Solicitud de Requisitos a Contratistas</a>.</p>
-					<?php } ?>
-
-					<div class="d-flex align-items-center">
-						<label class="checkbox checkbox-lg checkbox-primary flex-shrink-0 m-0 mr-4 checkbox-nocursor">
-							<input type="checkbox" disabled value="1" <?php if ($datos['principales'] == 1) echo 'checked'; ?> />
-							<span></span>
-						</label>
-						<div class="d-flex flex-column flex-grow-1 py-2">
-							<a href="<?php echo STASIS; ?>/perfil/datos/principales" class="text-hover-primary <?php if ($datos['principales'] == 1) echo 'text-info'; else echo 'text-dark-75'; ?>">Completar datos de perfil de proveedor.</a>
-						</div>
-					</div>
-
-					<div class="d-flex align-items-center">
-						<label class="checkbox checkbox-lg checkbox-primary flex-shrink-0 m-0 mr-4 checkbox-nocursor">
-							<input type="checkbox" disabled value="1" <?php if ($datos['logo'] == 1) echo 'checked'; ?> />
-							<span></span>
-						</label>
-						<div class="d-flex flex-column flex-grow-1 py-2">
-							<a href="<?php echo STASIS; ?>/perfil/datos/logo" class="text-hover-primary <?php if ($datos['logo'] == 1) echo 'text-info'; else echo 'text-dark-75'; ?>">Cargar logo de la empresa.</a>
-						</div>
-					</div>
-
-					<div class="d-flex align-items-center">
-						<label class="checkbox checkbox-lg checkbox-primary flex-shrink-0 m-0 mr-4 checkbox-nocursor">
-							<input type="checkbox" disabled value="1" <?php if ($datos['referencias'] == 1) echo 'checked'; ?> />
-							<span></span>
-						</label>
-						<div class="d-flex flex-column flex-grow-1 py-2">
-							<a href="<?php echo STASIS; ?>/perfil/datos/referencias" class="text-hover-primary <?php if ($datos['referencias'] == 1) echo 'text-info'; else echo 'text-dark-75'; ?>">
-							<!-- Contratista -->
-							<?php if ($_SESSION['login_tipo'] != 3) { ?>
-						    Especificar referencias comerciales.
-							<?php } else { ?>
-							Especificar recomendaciones comerciales.
-							<?php } ?></a>
-						</div>
-					</div>
-
-					<div class="d-flex align-items-center">
-						<label class="checkbox checkbox-lg checkbox-primary flex-shrink-0 m-0 mr-4 checkbox-nocursor">
-							<input type="checkbox" disabled value="1" <?php if ($datos['certificaciones'] == 1) echo 'checked'; ?> />
-							<span></span>
-						</label>
-						<div class="d-flex flex-column flex-grow-1 py-2">
-							<a href="<?php echo STASIS; ?>/perfil/datos/certificaciones" class="text-hover-primary <?php if ($datos['certificaciones'] == 1) echo 'text-info'; else echo 'text-dark-75'; ?>">Especificar certificaciones.</a>
-						</div>
-					</div>
-
-					<div class="d-flex align-items-center">
-						<label class="checkbox checkbox-lg checkbox-primary flex-shrink-0 m-0 mr-4 checkbox-nocursor">
-							<?php if ($_SESSION['login_tipo'] == 1) { ?>
-								<input type="checkbox" disabled value="1" <?php if ($datos['ine'] == 1) echo 'checked'; ?> />
-								<?php } else { ?>
-									<input type="checkbox" disabled value="1" <?php if ($datos['iorl'] == 1) echo 'checked'; ?> />
-							<?php } ?>
-							<span></span>
-						</label>
-						<div class="d-flex flex-column flex-grow-1 py-2">
-							
-							<?php if ($_SESSION['login_tipo'] == 1) { ?>
-								<a href="<?php echo STASIS; ?>/perfil/datos/ine" class="text-hover-primary <?php if ($datos['ine'] == 1) echo 'text-info'; else echo 'text-dark-75'; ?>">
-							    	Subir archivo de Identificación Oficial.
-								</a>
-								<?php } else { ?>
-								<a href="<?php echo STASIS; ?>/perfil/datos/iorl" class="text-hover-primary <?php if ($datos['iorl'] == 1) echo 'text-info'; else echo 'text-dark-75'; ?>">
-									Subir archivo de Identificación Oficial del Representante Legal.
-								</a>
-							<?php } ?>
-						</div>
-					</div>
-
-					<div class="d-flex align-items-center">
-						<label class="checkbox checkbox-lg checkbox-primary flex-shrink-0 m-0 mr-4 checkbox-nocursor">
-							<input type="checkbox" disabled value="1" <?php if ($datos['csf'] == 1) echo 'checked'; ?> />
-							<span></span>
-						</label>
-						<div class="d-flex flex-column flex-grow-1 py-2">
-							<a href="<?php echo STASIS; ?>/perfil/datos/csf" class="text-hover-primary <?php if ($datos['csf'] == 1) echo 'text-info'; else echo 'text-dark-75'; ?>">
-
-								<!-- Contratista -->
-								<?php if ($_SESSION['login_tipo'] == 1) { ?>
-							    Subir archivo de Constancia de Situación Fiscal (Persona Física o Actividad Empresarial).
-								<?php } else { ?>
-								Subir archivo de Constancia de Situación Fiscal (Persona Moral).
-								<?php } ?>
-							</a>
-						</div>
-					</div>
-
-					<div class="d-flex align-items-center">
-						<label class="checkbox checkbox-lg checkbox-primary flex-shrink-0 m-0 mr-4 checkbox-nocursor">
-							<input type="checkbox" disabled value="1" <?php if ($datos['cdd'] == 1) echo 'checked'; ?> />
-							<span></span>
-						</label>
-						<div class="d-flex flex-column flex-grow-1 py-2">
-							<a href="<?php echo STASIS; ?>/perfil/datos/cdd" class="text-hover-primary <?php if ($datos['cdd'] == 1) echo 'text-info'; else echo 'text-dark-75'; ?>">Subir archivo de Comprobante de Domicilio (Recibo de Servicios).</a>
-						</div>
-					</div>
-
-					<div class="d-flex align-items-center">
-						<label class="checkbox checkbox-lg checkbox-primary flex-shrink-0 m-0 mr-4 checkbox-nocursor">
-							<input type="checkbox" disabled value="1" <?php if ($datos['edocta'] == 1) echo 'checked'; ?> />
-							<span></span>
-						</label>
-						<div class="d-flex flex-column flex-grow-1 py-2">
-							<a href="<?php echo STASIS; ?>/perfil/datos/edocta" class="text-hover-primary <?php if ($datos['edocta'] == 1) echo 'text-info'; else echo 'text-dark-75'; ?>">Subir carátula/encabezado de Estado de Cuenta Bancario (Para comprobación de cuentas y CLABE).</a>
-						</div>
-					</div>
-
-					<div class="d-flex align-items-center">
-						<label class="checkbox checkbox-lg checkbox-primary flex-shrink-0 m-0 mr-4 checkbox-nocursor">
-							<input type="checkbox" disabled value="1" <?php if ($datos['opcs'] == 1) echo 'checked'; ?> />
-							<span></span>
-						</label>
-						<div class="d-flex flex-column flex-grow-1 py-2">
-							<a href="<?php echo STASIS; ?>/perfil/datos/opcs" class="text-hover-primary <?php if ($datos['opcs'] == 1) echo 'text-info'; else echo 'text-dark-75'; ?>">Subir archivo de Opinión Positiva del Cumplimiento por parte del SAT.</a>
-						</div>
-					</div>
-
-					<!-- Persona Moral -->
-					<?php
-					if ($_SESSION['login_tipo'] == 2) {
-					?>
-					<div class="d-flex align-items-center">
-						<label class="checkbox checkbox-lg checkbox-primary flex-shrink-0 m-0 mr-4 checkbox-nocursor">
-							<input type="checkbox" disabled value="1" <?php if ($datos['ac'] == 1) echo 'checked'; ?> />
-							<span></span>
-						</label>
-						<div class="d-flex flex-column flex-grow-1 py-2">
-							<a href="<?php echo STASIS; ?>/perfil/datos/ac" class="text-hover-primary <?php if ($datos['ac'] == 1) echo 'text-info'; else echo 'text-dark-75'; ?>">Subir archivo de Acta Constitutiva.</a>
-						</div>
-					</div>
-					<div class="d-flex align-items-center">
-						<label class="checkbox checkbox-lg checkbox-primary flex-shrink-0 m-0 mr-4 checkbox-nocursor">
-							<input type="checkbox" disabled value="1" <?php if ($datos['pnrl'] == 1) echo 'checked'; ?> />
-							<span></span>
-						</label>
-						<div class="d-flex flex-column flex-grow-1 py-2">
-							<a href="<?php echo STASIS; ?>/perfil/datos/pnrl" class="text-hover-primary <?php if ($datos['pnrl'] == 1) echo 'text-info'; else echo 'text-dark-75'; ?>">Subir archivo del Poder Notarial del Representante Legal.</a>
-						</div>
-					</div>
-					<?php
-					}
-					?>
-
-					<!-- Contratista / UMA -->
-					<?php
-					if ($_SESSION['login_tipo'] == 3) {
-					?>
-					<div class="d-flex align-items-center">
-						<label class="checkbox checkbox-lg checkbox-primary flex-shrink-0 m-0 mr-4 checkbox-nocursor">
-							<input type="checkbox" disabled value="1" <?php if ($datos['ac'] == 1) echo 'checked'; ?> />
-							<span></span>
-						</label>
-						<div class="d-flex flex-column flex-grow-1 py-2">
-							<a href="<?php echo STASIS; ?>/perfil/datos/ac" class="text-hover-primary <?php if ($datos['ac'] == 1) echo 'text-info'; else echo 'text-dark-75'; ?>">Subir archivo de Acta Constitutiva</a>
-						</div>
-					</div>
-					<div class="d-flex align-items-center">
-						<label class="checkbox checkbox-lg checkbox-primary flex-shrink-0 m-0 mr-4 checkbox-nocursor">
-							<input type="checkbox" disabled value="1" <?php if ($datos['pnrl'] == 1) echo 'checked'; ?> />
-							<span></span>
-						</label>
-						<div class="d-flex flex-column flex-grow-1 py-2">
-							<a href="<?php echo STASIS; ?>/perfil/datos/pnrl" class="text-hover-primary <?php if ($datos['pnrl'] == 1) echo 'text-info'; else echo 'text-dark-75'; ?>">Subir archivo del Poder Notarial del Representante Legal.</a>
-						</div>
-					</div>
-					<div class="d-flex align-items-center">
-						<label class="checkbox checkbox-lg checkbox-primary flex-shrink-0 m-0 mr-4 checkbox-nocursor">
-							<input type="checkbox" disabled value="1" <?php if ($datos['upp'] == 1) echo 'checked'; ?> />
-							<span></span>
-						</label>
-						<div class="d-flex flex-column flex-grow-1 py-2">
-							<a href="<?php echo STASIS; ?>/perfil/datos/upp" class="text-hover-primary <?php if ($datos['upp'] == 1) echo 'text-info'; else echo 'text-dark-75'; ?>">Subir archivo del último pago provisional ISR, ultimo pago provisional IVA, retencion de sueldos y salarios.</a>
-						</div>
-					</div>
-					<div class="d-flex align-items-center">
-						<label class="checkbox checkbox-lg checkbox-primary flex-shrink-0 m-0 mr-4 checkbox-nocursor">
-							<input type="checkbox" disabled value="1" <?php if ($datos['eoss'] == 1) echo 'checked'; ?> />
-							<span></span>
-						</label>
-						<div class="d-flex flex-column flex-grow-1 py-2">
-							<a href="<?php echo STASIS; ?>/perfil/datos/eoss" class="text-hover-primary <?php if ($datos['eoss'] == 1) echo 'text-info'; else echo 'text-dark-75'; ?>">Subir archivo del comprobante de pago al seguro social en caso de empresas outsourcing y lista de personal registrado en el Seguro Social (IMSS).</a>
-						</div>
-					</div>
-
-					<!-- NUEVA DATA EN CONSTRATISTA -->
-					<div class="d-flex align-items-center">
-						<label class="checkbox checkbox-lg checkbox-primary flex-shrink-0 m-0 mr-4 checkbox-nocursor">
-							<input type="checkbox" disabled value="1" <?php if ($datos['recom_sec_cons'] == 1) echo 'checked'; ?> />
-							<span></span>
-						</label>
-						<div class="d-flex flex-column flex-grow-1 py-2">
-							<a href="<?php echo STASIS; ?>/perfil/datos/recom_sec_cons" class="text-hover-primary <?php if ($datos['recom_sec_cons'] == 1) echo 'text-info'; else echo 'text-dark-75'; ?>">Recomendaciones dentro del sector de construcción.</a>
-						</div>
-					</div>
-					<div class="d-flex align-items-center">
-						<label class="checkbox checkbox-lg checkbox-primary flex-shrink-0 m-0 mr-4 checkbox-nocursor">
-							<input type="checkbox" disabled value="1" <?php if ($datos['cat_trab_prev'] == 1) echo 'checked'; ?> />
-							<span></span>
-						</label>
-						<div class="d-flex flex-column flex-grow-1 py-2">
-							<a href="<?php echo STASIS; ?>/perfil/datos/cat_trab_prev" class="text-hover-primary <?php if ($datos['cat_trab_prev'] == 1) echo 'text-info'; else echo 'text-dark-75'; ?>">Catálogo de trabajos previos.</a>
-						</div>
-					</div>
-					<div class="d-flex align-items-center">
-						<label class="checkbox checkbox-lg checkbox-primary flex-shrink-0 m-0 mr-4 checkbox-nocursor">
-							<input type="checkbox" disabled value="1" <?php if ($datos['firma_conform'] == 1) echo 'checked'; ?> />
-							<span></span>
-						</label>
-						<div class="d-flex flex-column flex-grow-1 py-2">
-							<a href="<?php echo STASIS; ?>/perfil/datos/firma_conform" class="text-hover-primary <?php if ($datos['firma_conform'] == 1) echo 'text-info'; else echo 'text-dark-75'; ?>">Firma de conformidad.</a>
-						</div>
-					</div>
-					<div class="d-flex align-items-center">
-						<label class="checkbox checkbox-lg checkbox-primary flex-shrink-0 m-0 mr-4 checkbox-nocursor">
-							<input type="checkbox" disabled value="1" <?php if ($datos['firma_reg_disen'] == 1) echo 'checked'; ?> />
-							<span></span>
-						</label>
-						<div class="d-flex flex-column flex-grow-1 py-2">
-							<a href="<?php echo STASIS; ?>/perfil/datos/firma_reg_disen" class="text-hover-primary <?php if ($datos['firma_reg_disen'] == 1) echo 'text-info'; else echo 'text-dark-75'; ?>">Firma de las Reglas de Diseño y Reglamento de Construcción.</a>
-						</div>
-					</div>
-					<div class="d-flex align-items-center">
-						<label class="checkbox checkbox-lg checkbox-primary flex-shrink-0 m-0 mr-4 checkbox-nocursor">
-							<input type="checkbox" disabled value="1" <?php if ($datos['repse'] == 1) echo 'checked'; ?> />
-							<span></span>
-						</label>
-						<div class="d-flex flex-column flex-grow-1 py-2">
-							<a href="<?php echo STASIS; ?>/perfil/datos/repse" class="text-hover-primary <?php if ($datos['repse'] == 1) echo 'text-info'; else echo 'text-dark-75'; ?>">REPSE.</a>
-						</div>
-					</div>
-					<?php
-					}
-					?>
-
-					<!-- END CONSTRATISTA / UMA -->
-
-					<div class="d-flex align-items-center">
-						<label class="checkbox checkbox-lg checkbox-primary flex-shrink-0 m-0 mr-4 checkbox-nocursor">
-							<input type="checkbox" disabled value="1" <?php if ($datos['ce'] == 1) echo 'checked'; ?> />
-							<span></span>
-						</label>
-						<div class="d-flex flex-column flex-grow-1 py-2">
-							<a href="<?php echo STASIS; ?>/perfil/datos/ce" class="text-hover-primary <?php if ($datos['ce'] == 1) echo 'text-info'; else echo 'text-dark-75'; ?>">Aceptar de conformidad el código de ética.</a>
-						</div>
-					</div>
-
-				</div>
-			</div>
-		</div>
-	</div>
-
-	<?php
-	if ($datos['porcentaje'] == 100 && $datos['status'] == 3) {
-	?>
-    <div class="col-xl-12">
+	<div class="col-xl-12">
 		<div class="card card-custom gutter-b">
 			<div class="card-header border-0">
 				<h3 class="card-title">
@@ -496,12 +319,9 @@ if ($datos['porcentaje'] == 100) {
 				</div>
 			</div>
 		</div>
-		<?php
-		}
-		?>
-
-     </div>
+	</div>
 </div>
+<?php } ?>
 
 <?php
 require_once(APP . '/vistas/inc/pie_pagina.php');

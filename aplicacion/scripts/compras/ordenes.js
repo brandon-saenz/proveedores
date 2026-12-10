@@ -477,7 +477,8 @@ function generarCelda(field){
                         0: ['Sin factura', 'label-light-secondary'],
                         1: ['Pendiente de pago', 'label-light-warning'],
                         2: ['Pagada', 'label-light-success'],
-                        3: ['Refacturación', 'label-light-danger']
+                        3: ['Refacturación', 'label-light-danger'],
+                        4: ['Pendiente de pago', 'label-light-warning'],
                     };
                     var m = mapa[st] || mapa[0];
                     var tip = (st === 3 && row.motivo_refacturacion) ? ' title=\"' + escapeHtml(row.motivo_refacturacion) + '\"' : '';
