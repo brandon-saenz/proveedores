@@ -13,82 +13,82 @@ if (isset($principales)) {
 			<form class="form" method="post" action="">
 				<div class="card-body">
 					<div class="form-group row">
-						<label class="col-2 col-form-label">* Nombre Comercial</label>
-						<div class="col-6">
-							<input name="nombre" class="form-control mayusculas" type="text" value="<?php echo $datos['nombre']; ?>" required>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* Nombre Comercial</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input name="nombre" class="form-control form-control-solid mayusculas" type="text" value="<?php echo $datos['nombre']; ?>" required>
 						</div>
 					</div>
 					<div class="form-group row">
-						<label class="col-2 col-form-label">* Razón Social</label>
-						<div class="col-6">
-							<input name="razon_social" class="form-control mayusculas" type="text" value="<?php echo $datos['razon_social']; ?>" required>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* Razón Social</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input name="razon_social" class="form-control form-control-solid mayusculas" type="text" value="<?php echo $datos['razon_social']; ?>" required>
 						</div>
 					</div>
 					<div class="form-group row">
-						<label class="col-2 col-form-label">* Tipo</label>
-						<div class="col-6">
-							<input class="form-control mayusculas" type="text" value="<?php echo $datos['tipo']; ?>" disabled>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* Tipo</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input class="form-control form-control-solid mayusculas" type="text" value="<?php echo $datos['tipo']; ?>" disabled>
 						</div>
 					</div>
 					<div class="form-group row">
-						<label class="col-2 col-form-label">* Domicilio Fiscal</label>
-						<div class="col-6">
-							<input name="domicilio" class="form-control mayusculas" type="text" value="<?php echo $datos['domicilio']; ?>" required>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* Domicilio Fiscal</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input name="domicilio" class="form-control form-control-solid mayusculas" type="text" value="<?php echo $datos['domicilio']; ?>" required>
 						</div>
 					</div>
 					<div class="form-group row">
-						<label class="col-2 col-form-label">* Ciudad</label>
-						<div class="col-6">
-							<input name="ciudad" class="form-control mayusculas" type="text" value="<?php echo $datos['ciudad']; ?>" required>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* Ciudad</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input name="ciudad" class="form-control form-control-solid mayusculas" type="text" value="<?php echo $datos['ciudad']; ?>" required>
 						</div>
 					</div>
 					<div class="form-group row">
-						<label class="col-2 col-form-label">* Estado</label>
-						<div class="col-6">
-							<input name="estado" class="form-control mayusculas" type="text" value="<?php echo $datos['estado']; ?>" required>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* Estado</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input name="estado" class="form-control form-control-solid mayusculas" type="text" value="<?php echo $datos['estado']; ?>" required>
 						</div>
 					</div>
 					<div class="form-group row">
-						<label class="col-2 col-form-label">* RFC</label>
-						<div class="col-6">
-							<input name="rfc" class="form-control mayusculas" type="text" value="<?php echo $datos['rfc']; ?>" maxlength="13" required>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* RFC</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input name="rfc" class="form-control form-control-solid mayusculas" type="text" value="<?php echo $datos['rfc']; ?>" maxlength="13" required>
 						</div>
 					</div>
 					<div class="form-group row">
-						<label class="col-2 col-form-label">* Nombre del Contacto</label>
-						<div class="col-6">
-							<input name="contacto" class="form-control mayusculas" type="text" value="<?php echo $datos['contacto']; ?>" required>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* Nombre del Contacto</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input name="contacto" class="form-control form-control-solid mayusculas" type="text" value="<?php echo $datos['contacto']; ?>" required>
 						</div>
 					</div>
 					<div class="form-group row">
-						<label class="col-2 col-form-label">* Teléfono</label>
-						<div class="col-6">
-							<input name="telefono" class="form-control mask-telefono" type="text" value="<?php echo $datos['telefono']; ?>" required>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* Teléfono</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input name="telefono" class="form-control form-control-solid mask-telefono" type="text" value="<?php echo $datos['telefono']; ?>" required>
 						</div>
 					</div>
 					<div class="form-group row">
-						<label class="col-2 col-form-label">Fax</label>
-						<div class="col-6">
-							<input name="fax" class="form-control mask-telefono" type="text" value="<?php echo $datos['fax']; ?>">
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">Fax</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input name="fax" class="form-control form-control-solid mask-telefono" type="text" value="<?php echo $datos['fax']; ?>">
 						</div>
 					</div>
 					<div class="form-group row">
-						<label class="col-2 col-form-label">* E-Mail</label>
-						<div class="col-6">
-							<input name="email" class="form-control" type="text" value="<?php echo $datos['email']; ?>" disabled>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* E-Mail</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input name="email" class="form-control form-control-solid" type="text" value="<?php echo $datos['email']; ?>" disabled>
 						</div>
 					</div>
 					<div class="form-group row">
-						<label class="col-2 col-form-label">* Producto o Servicio que Ofrece</label>
-						<div class="col-6">
-							<input name="ofrece" class="form-control mayusculas" type="text" value="<?php echo $datos['ofrece']; ?>" required>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* Producto o Servicio que Ofrece</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input name="ofrece" class="form-control form-control-solid mayusculas" type="text" value="<?php echo $datos['ofrece']; ?>" required>
 						</div>
 					</div>
 				</div>
 
 				<div class="card-footer">
 					<input type="hidden" value="1" name="actualizarDatos" />
-					<a href="<?php echo STASIS; ?>" class="btn btn-secondary">Regresar</a>
+					<a href="<?php echo STASIS; ?>" class="btn btn-secondary mr-2">Regresar</a>
 					<button type="submit" class="btn btn-primary mr-2" style="background: #83AB29; border: 1px #83AB29 solid;"><i class="fa fa-check"></i> Confirmar Datos</button>
 				</div>
 			</form>
@@ -107,29 +107,29 @@ if (isset($principales)) {
 			<form class="form" method="post" action="" enctype="multipart/form-data">
 				<div class="card-body">
 					<div class="form-group row">
-						<label class="col-2 col-form-label">* Ordenes de Compra</label>
-						<div class="col-6">
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* Ordenes de Compra</label>
+						<div class="col-12 col-md-9 col-lg-6">
 							<input name="ids" type="hidden" value="<?php echo $_GET['ids']; ?>">
-							<input class="form-control" type="text" value="<?php echo $ordenesCompra; ?>" disabled>
+							<input class="form-control form-control-solid" type="text" value="<?php echo $ordenesCompra; ?>" disabled>
 						</div>
 					</div>
 					<div class="form-group row">
-						<label class="col-2 col-form-label">* Archivo PDF</label>
-						<div class="col-6">
-							<input type="file" name="pdf" accept="application/pdf" required>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* Archivo PDF</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input type="file" class="form-control form-control-solid h-auto" name="pdf" accept="application/pdf" required>
 						</div>
 					</div>
 					<div class="form-group row">
-						<label class="col-2 col-form-label">* Archivo XML</label>
-						<div class="col-6">
-							<input type="file" name="xml" accept="application/xml" required>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* Archivo XML</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input type="file" class="form-control form-control-solid h-auto" name="xml" accept="application/xml" required>
 						</div>
 					</div>
 				</div>
 
 				<div class="card-footer">
 					<input type="hidden" value="1" name="subirPdfXml" />
-					<a href="<?php echo STASIS; ?>" class="btn btn-secondary">Regresar</a>
+					<a href="<?php echo STASIS; ?>" class="btn btn-secondary mr-2">Regresar</a>
 					<button type="submit" class="btn btn-primary mr-2" style="background: #83AB29; border: 1px #83AB29 solid;"><i class="fa fa-check"></i> Subir Archivos</button>
 				</div>
 			</form>
@@ -156,17 +156,17 @@ if (isset($principales)) {
 						<?php
 						for ($x=1; $x<=3; $x++) {
 						?>
-						<div class="col-md-5">
-							<?php if ($x == 1) { ?> <label class="col-form-label">Empresa:</label> <?php } ?>
-							<input type="text" class="form-control mayusculas" name="empresa<?php echo $x; ?>" value="<?php echo $datos[$x]['empresa']; ?>" required />
+						<div class="col-12 col-md-5 mb-3">
+							<label class="col-form-label<?php if ($x > 1) echo ' d-md-none'; ?>">Empresa:</label>
+							<input type="text" class="form-control form-control-solid mayusculas" name="empresa<?php echo $x; ?>" value="<?php echo $datos[$x]['empresa']; ?>" required />
 						</div>
-						<div class="col-md-4">
-							<?php if ($x == 1) { ?> <label class="col-form-label">Contacto:</label> <?php } ?>
-							<input type="text" class="form-control mayusculas" name="contacto<?php echo $x; ?>" value="<?php echo $datos[$x]['contacto']; ?>" required />
+						<div class="col-12 col-md-4 mb-3">
+							<label class="col-form-label<?php if ($x > 1) echo ' d-md-none'; ?>">Contacto:</label>
+							<input type="text" class="form-control form-control-solid mayusculas" name="contacto<?php echo $x; ?>" value="<?php echo $datos[$x]['contacto']; ?>" required />
 						</div>
-						<div class="col-md-3">
-							<?php if ($x == 1) { ?> <label class="col-form-label">Teléfono:</label> <?php } ?>
-							<input type="text" class="form-control mask-telefono" name="telefono<?php echo $x; ?>" value="<?php echo $datos[$x]['telefono']; ?>" required />
+						<div class="col-12 col-md-3 mb-3">
+							<label class="col-form-label<?php if ($x > 1) echo ' d-md-none'; ?>">Teléfono:</label>
+							<input type="text" class="form-control form-control-solid mask-telefono" name="telefono<?php echo $x; ?>" value="<?php echo $datos[$x]['telefono']; ?>" required />
 						</div>
 						<?php
 						}
@@ -177,7 +177,7 @@ if (isset($principales)) {
 
 				<div class="card-footer">
 					<input type="hidden" value="1" name="actualizarReferencias" />
-					<a href="<?php echo STASIS; ?>" class="btn btn-secondary">Regresar</a>
+					<a href="<?php echo STASIS; ?>" class="btn btn-secondary mr-2">Regresar</a>
 					<button type="submit" class="btn btn-primary mr-2" style="background: #83AB29; border: 1px #83AB29 solid;"><i class="fa fa-check"></i> Confirmar Datos</button>
 				</div>
 			</form>
@@ -196,9 +196,9 @@ if (isset($principales)) {
 			<form class="form" method="post" action="">
 				<div class="card-body">
 					<div class="form-group row">
-						<label class="col-2 col-form-label">* ¿Su empresa cuenta con una o más <b>certificaciones</b> que garanticen la calidad de sus productos y/o servicios?</label>
-						<div class="col-6">
-							<select name="garantia_certificaciones" id="garantia-certificaciones" class="form-control" required>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* ¿Su empresa cuenta con una o más <b>certificaciones</b> que garanticen la calidad de sus productos y/o servicios?</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<select name="garantia_certificaciones" id="garantia-certificaciones" class="form-control form-control-solid" required>
 								<option value="">Selecciona opción...</option>
 								<option <?php if ($datos['garantia_certificaciones'] == 1) echo 'selected'; ?> value="1">SI</option>
 								<option <?php if ($datos['garantia_certificaciones'] == 2) echo 'selected'; ?> value="2">NO</option>
@@ -206,22 +206,22 @@ if (isset($principales)) {
 						</div>
 					</div>
 					<div class="form-group row" <?php if ($datos['garantia_certificaciones'] != 1) echo 'style="display: none;"'; ?> id="contenedor-certificaciones">
-						<label class="col-2 col-form-label">Especifique las certificaciones con las que cuenta</label>
-						<div class="col-6">
-							<textarea name="certificaciones" id="input-certificaciones" class="form-control mayusculas" rows="6"><?php echo $datos['certificaciones']; ?></textarea>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">Especifique las certificaciones con las que cuenta</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<textarea name="certificaciones" id="input-certificaciones" class="form-control form-control-solid mayusculas" rows="6"><?php echo $datos['certificaciones']; ?></textarea>
 						</div>
 					</div>
 					<div class="form-group row">
-						<label class="col-2 col-form-label">* ¿Cuáles son las <b>garantias</b> que ofrece de sus productos y/o servicios?</label>
-						<div class="col-6">
-							<textarea name="garantias" id="input-garantias" class="form-control mayusculas" rows="6" required><?php echo $datos['garantias']; ?></textarea>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* ¿Cuáles son las <b>garantias</b> que ofrece de sus productos y/o servicios?</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<textarea name="garantias" id="input-garantias" class="form-control form-control-solid mayusculas" rows="6" required><?php echo $datos['garantias']; ?></textarea>
 						</div>
 					</div>
 				</div>
 
 				<div class="card-footer">
 					<input type="hidden" value="1" name="actualizarCertificaciones" />
-					<a href="<?php echo STASIS; ?>" class="btn btn-secondary">Regresar</a>
+					<a href="<?php echo STASIS; ?>" class="btn btn-secondary mr-2">Regresar</a>
 					<button type="submit" class="btn btn-primary mr-2" style="background: #83AB29; border: 1px #83AB29 solid;"><i class="fa fa-check"></i> Confirmar Datos</button>
 				</div>
 			</form>
@@ -244,9 +244,9 @@ if (isset($principales)) {
 					</div>
 
 					<div class="form-group row">
-						<label class="col-2">* Seleccionar archivo</label>
-						<div class="col-6">
-							<input type="file" name="archivo" accept="application/pdf" required>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* Seleccionar archivo</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input type="file" class="form-control form-control-solid h-auto" name="archivo" accept="application/pdf" required>
 						</div>
 					</div>
 
@@ -254,8 +254,8 @@ if (isset($principales)) {
 					if (!empty($datos['csf'])) {
 					?>
 					<div class="form-group row">
-						<label class="col-2">Archivo cargado</label>
-						<div class="col-6">
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">Archivo cargado</label>
+						<div class="col-12 col-md-9 col-lg-6">
 							<a target="_blank" href="<?php echo STASIS; ?>/data/privada/archivos/<?php echo $datos['csf']; ?>"><i class="fa fa-download"></i> <?php echo $datos['csf']; ?></a>
 						</div>
 					</div>
@@ -266,7 +266,7 @@ if (isset($principales)) {
 
 				<div class="card-footer">
 					<input type="hidden" value="1" name="actualizarCsf" />
-					<a href="<?php echo STASIS; ?>" class="btn btn-secondary">Regresar</a>
+					<a href="<?php echo STASIS; ?>" class="btn btn-secondary mr-2">Regresar</a>
 					<button type="submit" class="btn btn-primary mr-2" style="background: #83AB29; border: 1px #83AB29 solid;"><i class="fa fa-check"></i> Subir Archivo</button>
 				</div>
 			</form>
@@ -289,9 +289,9 @@ if (isset($principales)) {
 					</div>
 
 					<div class="form-group row">
-						<label class="col-2">* Seleccionar archivo</label>
-						<div class="col-6" >
-							<input type="file" name="archivo" accept="application/pdf, image/png, image/gif, image/jpeg, application/msword" required>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* Seleccionar archivo</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input type="file" class="form-control form-control-solid h-auto" name="archivo" accept="application/pdf, image/png, image/gif, image/jpeg, application/msword" required>
 						</div>
 					</div>
 
@@ -299,8 +299,8 @@ if (isset($principales)) {
 					if (!empty($datos['cdd'])) {
 					?>
 					<div class="form-group row">
-						<label class="col-2">Archivo cargado</label>
-						<div class="col-6">
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">Archivo cargado</label>
+						<div class="col-12 col-md-9 col-lg-6">
 							<a target="_blank" href="<?php echo STASIS; ?>/data/privada/archivos/<?php echo $datos['cdd']; ?>"><i class="fa fa-download"></i> <?php echo $datos['cdd']; ?></a>
 						</div>
 					</div>
@@ -311,7 +311,7 @@ if (isset($principales)) {
 
 				<div class="card-footer">
 					<input type="hidden" value="1" name="actualizarCdd" />
-					<a href="<?php echo STASIS; ?>" class="btn btn-secondary">Regresar</a>
+					<a href="<?php echo STASIS; ?>" class="btn btn-secondary mr-2">Regresar</a>
 					<button type="submit" class="btn btn-primary mr-2" style="background: #83AB29; border: 1px #83AB29 solid;"><i class="fa fa-check"></i> Subir Archivo</button>
 				</div>
 			</form>
@@ -334,17 +334,17 @@ if (isset($principales)) {
 					</div>
 
 					<div class="form-group row">
-						<label class="col-2">Seleccionar imagen de estado de cuenta</label>
-						<div class="col-6" >
-							<input type="file" name="archivo" accept="application/pdf, image/png, image/gif, image/jpeg, application/msword">
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">Seleccionar imagen de estado de cuenta</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input type="file" class="form-control form-control-solid h-auto" name="archivo" accept="application/pdf, image/png, image/gif, image/jpeg, application/msword">
 						</div>
 					</div>
 					<?php
 					if (!empty($datos['edocta'])) {
 					?>
 					<div class="form-group row">
-						<label class="col-2">Archivo cargado</label>
-						<div class="col-6">
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">Archivo cargado</label>
+						<div class="col-12 col-md-9 col-lg-6">
 							<a target="_blank" href="<?php echo STASIS; ?>/data/privada/archivos/<?php echo $datos['edocta']; ?>"><i class="fa fa-download"></i> <?php echo $datos['edocta']; ?></a>
 						</div>
 					</div>
@@ -353,40 +353,40 @@ if (isset($principales)) {
 					?>
 
 					<div class="form-group row">
-						<label class="col-2 col-form-label">* Banco</label>
-						<div class="col-6">
-							<input name="cta_banco" class="form-control mayusculas" type="text" value="<?php echo $datos['cta_banco']; ?>" required>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* Banco</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input name="cta_banco" class="form-control form-control-solid mayusculas" type="text" value="<?php echo $datos['cta_banco']; ?>" required>
 						</div>
 					</div>
 					<div class="form-group row">
-						<label class="col-2 col-form-label">* Sucursal</label>
-						<div class="col-6">
-							<input name="cta_sucursal" class="form-control mayusculas" type="text" value="<?php echo $datos['cta_sucursal']; ?>" required>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* Sucursal</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input name="cta_sucursal" class="form-control form-control-solid mayusculas" type="text" value="<?php echo $datos['cta_sucursal']; ?>" required>
 						</div>
 					</div>
 					<div class="form-group row">
-						<label class="col-2 col-form-label">* Número de Cuenta</label>
-						<div class="col-6">
-							<input name="cta_cuenta" class="form-control mayusculas" type="text" value="<?php echo $datos['cta_cuenta']; ?>" required>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* Número de Cuenta</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input name="cta_cuenta" class="form-control form-control-solid mayusculas" type="text" value="<?php echo $datos['cta_cuenta']; ?>" required>
 						</div>
 					</div>
 					<div class="form-group row">
-						<label class="col-2 col-form-label">* CLABE</label>
-						<div class="col-6">
-							<input name="cta_clabe" class="form-control mayusculas" type="text" value="<?php echo $datos['cta_clabe']; ?>" required>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* CLABE</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input name="cta_clabe" class="form-control form-control-solid mayusculas" type="text" value="<?php echo $datos['cta_clabe']; ?>" required>
 						</div>
 					</div>
 					<div class="form-group row">
-						<label class="col-2 col-form-label">* Nombre de Encargado de Crédito y Cobranza</label>
-						<div class="col-6">
-							<input name="cta_encargado" class="form-control mayusculas" type="text" value="<?php echo $datos['cta_encargado']; ?>" required>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* Nombre de Encargado de Crédito y Cobranza</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input name="cta_encargado" class="form-control form-control-solid mayusculas" type="text" value="<?php echo $datos['cta_encargado']; ?>" required>
 						</div>
 					</div>
 				</div>
 
 				<div class="card-footer">
 					<input type="hidden" value="1" name="actualizarEdocta" />
-					<a href="<?php echo STASIS; ?>" class="btn btn-secondary">Regresar</a>
+					<a href="<?php echo STASIS; ?>" class="btn btn-secondary mr-2">Regresar</a>
 					<button type="submit" class="btn btn-primary mr-2" style="background: #83AB29; border: 1px #83AB29 solid;"><i class="fa fa-check"></i> Aplicar Cambios</button>
 				</div>
 			</form>
@@ -409,9 +409,9 @@ if (isset($principales)) {
 					</div>
 
 					<div class="form-group row">
-						<label class="col-2">* Seleccionar archivo</label>
-						<div class="col-6" >
-							<input type="file" name="archivo" accept="application/pdf" required>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* Seleccionar archivo</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input type="file" class="form-control form-control-solid h-auto" name="archivo" accept="application/pdf" required>
 						</div>
 					</div>
 
@@ -419,8 +419,8 @@ if (isset($principales)) {
 					if (!empty($datos['opcs'])) {
 					?>
 					<div class="form-group row">
-						<label class="col-2">Archivo cargado</label>
-						<div class="col-6">
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">Archivo cargado</label>
+						<div class="col-12 col-md-9 col-lg-6">
 							<a target="_blank" href="<?php echo STASIS; ?>/data/privada/archivos/<?php echo $datos['opcs']; ?>"><i class="fa fa-download"></i> <?php echo $datos['opcs']; ?></a>
 						</div>
 					</div>
@@ -431,7 +431,7 @@ if (isset($principales)) {
 
 				<div class="card-footer">
 					<input type="hidden" value="1" name="actualizarOpcs" />
-					<a href="<?php echo STASIS; ?>" class="btn btn-secondary">Regresar</a>
+					<a href="<?php echo STASIS; ?>" class="btn btn-secondary mr-2">Regresar</a>
 					<button type="submit" class="btn btn-primary mr-2" style="background: #83AB29; border: 1px #83AB29 solid;"><i class="fa fa-check"></i> Subir Archivo</button>
 				</div>
 			</form>
@@ -454,8 +454,8 @@ if (isset($principales)) {
 					</div>
 
 					<div class="form-group row">
-						<label class="col-2">* Estoy de acuerdo con el Código de Ética</label>
-						<div class="col-6" >
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* Estoy de acuerdo con el Código de Ética</label>
+						<div class="col-12 col-md-9 col-lg-6">
 							<label class="checkbox">
 								<input type="checkbox" name="checkboxCe" value="1" <?php if (!empty($datos['ce'])) echo 'checked'; ?>>
 								<span></span>
@@ -466,7 +466,7 @@ if (isset($principales)) {
 
 				<div class="card-footer">
 					<input type="hidden" value="1" name="actualizarCe" />
-					<a href="<?php echo STASIS; ?>" class="btn btn-secondary">Regresar</a>
+					<a href="<?php echo STASIS; ?>" class="btn btn-secondary mr-2">Regresar</a>
 					<button type="submit" class="btn btn-primary mr-2" style="background: #83AB29; border: 1px #83AB29 solid;"><i class="fa fa-check"></i> Aplicar Cambios</button>
 				</div>
 			</form>
@@ -489,9 +489,9 @@ if (isset($principales)) {
 					</div>
 
 					<div class="form-group row">
-						<label class="col-2">* Seleccionar archivo</label>
-						<div class="col-6" >
-							<input type="file" name="archivo" accept="image/png, image/gif, image/jpeg" required>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* Seleccionar archivo</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input type="file" class="form-control form-control-solid h-auto" name="archivo" accept="image/png, image/gif, image/jpeg" required>
 						</div>
 					</div>
 
@@ -499,8 +499,8 @@ if (isset($principales)) {
 					if (!empty($datos['logo'])) {
 					?>
 					<div class="form-group row">
-						<label class="col-2">Archivo cargado</label>
-						<div class="col-6">
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">Archivo cargado</label>
+						<div class="col-12 col-md-9 col-lg-6">
 							<a target="_blank" href="<?php echo STASIS; ?>/data/privada/archivos/<?php echo $datos['logo']; ?>"><i class="fa fa-download"></i> <?php echo $datos['logo']; ?></a>
 						</div>
 					</div>
@@ -511,7 +511,7 @@ if (isset($principales)) {
 
 				<div class="card-footer">
 					<input type="hidden" value="1" name="actualizarLogo" />
-					<a href="<?php echo STASIS; ?>" class="btn btn-secondary">Regresar</a>
+					<a href="<?php echo STASIS; ?>" class="btn btn-secondary mr-2">Regresar</a>
 					<button type="submit" class="btn btn-primary mr-2" style="background: #83AB29; border: 1px #83AB29 solid;"><i class="fa fa-check"></i> Subir Archivo</button>
 				</div>
 			</form>
@@ -534,9 +534,9 @@ if (isset($principales)) {
 					</div>
 
 					<div class="form-group row">
-						<label class="col-2">* Seleccionar archivo</label>
-						<div class="col-6" >
-							<input type="file" name="archivo" accept="application/pdf, image/png, image/gif, image/jpeg, application/msword" required>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* Seleccionar archivo</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input type="file" class="form-control form-control-solid h-auto" name="archivo" accept="application/pdf, image/png, image/gif, image/jpeg, application/msword" required>
 						</div>
 					</div>
 
@@ -544,8 +544,8 @@ if (isset($principales)) {
 					if (!empty($datos['ac'])) {
 					?>
 					<div class="form-group row">
-						<label class="col-2">Archivo cargado</label>
-						<div class="col-6">
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">Archivo cargado</label>
+						<div class="col-12 col-md-9 col-lg-6">
 							<a target="_blank" href="<?php echo STASIS; ?>/data/privada/archivos/<?php echo $datos['ac']; ?>"><i class="fa fa-download"></i> <?php echo $datos['ac']; ?></a>
 						</div>
 					</div>
@@ -556,7 +556,7 @@ if (isset($principales)) {
 
 				<div class="card-footer">
 					<input type="hidden" value="1" name="actualizarAc" />
-					<a href="<?php echo STASIS; ?>" class="btn btn-secondary">Regresar</a>
+					<a href="<?php echo STASIS; ?>" class="btn btn-secondary mr-2">Regresar</a>
 					<button type="submit" class="btn btn-primary mr-2" style="background: #83AB29; border: 1px #83AB29 solid;"><i class="fa fa-check"></i> Subir Archivo</button>
 				</div>
 			</form>
@@ -579,9 +579,9 @@ if (isset($principales)) {
 					</div>
 
 					<div class="form-group row">
-						<label class="col-2">* Seleccionar archivo</label>
-						<div class="col-6" >
-							<input type="file" name="archivo" accept="application/pdf, image/png, image/gif, image/jpeg, application/msword" required>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* Seleccionar archivo</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input type="file" class="form-control form-control-solid h-auto" name="archivo" accept="application/pdf, image/png, image/gif, image/jpeg, application/msword" required>
 						</div>
 					</div>
 
@@ -589,8 +589,8 @@ if (isset($principales)) {
 					if (!empty($datos['pnrl'])) {
 					?>
 					<div class="form-group row">
-						<label class="col-2">Archivo cargado</label>
-						<div class="col-6">
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">Archivo cargado</label>
+						<div class="col-12 col-md-9 col-lg-6">
 							<a target="_blank" href="<?php echo STASIS; ?>/data/privada/archivos/<?php echo $datos['pnrl']; ?>"><i class="fa fa-download"></i> <?php echo $datos['pnrl']; ?></a>
 						</div>
 					</div>
@@ -601,7 +601,7 @@ if (isset($principales)) {
 
 				<div class="card-footer">
 					<input type="hidden" value="1" name="actualizarPnrl" />
-					<a href="<?php echo STASIS; ?>" class="btn btn-secondary">Regresar</a>
+					<a href="<?php echo STASIS; ?>" class="btn btn-secondary mr-2">Regresar</a>
 					<button type="submit" class="btn btn-primary mr-2" style="background: #83AB29; border: 1px #83AB29 solid;"><i class="fa fa-check"></i> Subir Archivo</button>
 				</div>
 			</form>
@@ -624,9 +624,9 @@ if (isset($principales)) {
 					</div>
 
 					<div class="form-group row">
-						<label class="col-2">* INE Anverso</label>
-						<div class="col-6" >
-							<input type="file" name="archivo" accept="application/pdf, image/png, image/gif, image/jpeg, application/msword" required>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* INE Anverso</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input type="file" class="form-control form-control-solid h-auto" name="archivo" accept="application/pdf, image/png, image/gif, image/jpeg, application/msword" required>
 						</div>
 					</div>
 
@@ -634,8 +634,8 @@ if (isset($principales)) {
 					if (!empty($datos['iorl'])) {
 					?>
 					<div class="form-group row">
-						<label class="col-2">Archivo cargado</label>
-						<div class="col-6">
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">Archivo cargado</label>
+						<div class="col-12 col-md-9 col-lg-6">
 							<a target="_blank" href="<?php echo STASIS; ?>/data/privada/archivos/<?php echo $datos['iorl']; ?>"><i class="fa fa-download"></i> <?php echo $datos['iorl']; ?></a>
 						</div>
 					</div>
@@ -643,9 +643,9 @@ if (isset($principales)) {
 					}
 					?>
 						<div class="form-group row">
-						<label class="col-2">* INE Inverso</label>
-						<div class="col-6" >
-							<input type="file" name="archivo2" accept="application/pdf, image/png, image/gif, image/jpeg, application/msword" required>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* INE Inverso</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input type="file" class="form-control form-control-solid h-auto" name="archivo2" accept="application/pdf, image/png, image/gif, image/jpeg, application/msword" required>
 						</div>
 					</div>
 
@@ -653,8 +653,8 @@ if (isset($principales)) {
 					if (!empty($datos['ine_reverso'])) {
 					?>
 					<div class="form-group row">
-						<label class="col-2">Archivo cargado</label>
-						<div class="col-6">
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">Archivo cargado</label>
+						<div class="col-12 col-md-9 col-lg-6">
 							<a target="_blank" href="<?php echo STASIS; ?>/data/privada/archivos/<?php echo $datos['ine_reverso']; ?>"><i class="fa fa-download"></i> <?php echo $datos['ine_reverso']; ?></a>
 						</div>
 					</div>
@@ -665,7 +665,7 @@ if (isset($principales)) {
 
 				<div class="card-footer">
 					<input type="hidden" value="1" name="actualizarIorl" />
-					<a href="<?php echo STASIS; ?>" class="btn btn-secondary">Regresar</a>
+					<a href="<?php echo STASIS; ?>" class="btn btn-secondary mr-2">Regresar</a>
 					<button type="submit" class="btn btn-primary mr-2" style="background: #83AB29; border: 1px #83AB29 solid;"><i class="fa fa-check"></i> Subir Archivo</button>
 				</div>
 			</form>
@@ -688,9 +688,9 @@ if (isset($principales)) {
 					</div>
 
 					<div class="form-group row">
-						<label class="col-2">* Seleccionar archivo</label>
-						<div class="col-6" >
-							<input type="file" name="archivo" accept="application/pdf, image/png, image/gif, image/jpeg, application/msword" required>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* Seleccionar archivo</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input type="file" class="form-control form-control-solid h-auto" name="archivo" accept="application/pdf, image/png, image/gif, image/jpeg, application/msword" required>
 						</div>
 					</div>
 
@@ -698,8 +698,8 @@ if (isset($principales)) {
 					if (!empty($datos['upp'])) {
 					?>
 					<div class="form-group row">
-						<label class="col-2">Archivo cargado</label>
-						<div class="col-6">
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">Archivo cargado</label>
+						<div class="col-12 col-md-9 col-lg-6">
 							<a target="_blank" href="<?php echo STASIS; ?>/data/privada/archivos/<?php echo $datos['upp']; ?>"><i class="fa fa-download"></i> <?php echo $datos['upp']; ?></a>
 						</div>
 					</div>
@@ -710,7 +710,7 @@ if (isset($principales)) {
 
 				<div class="card-footer">
 					<input type="hidden" value="1" name="actualizarUpp" />
-					<a href="<?php echo STASIS; ?>" class="btn btn-secondary">Regresar</a>
+					<a href="<?php echo STASIS; ?>" class="btn btn-secondary mr-2">Regresar</a>
 					<button type="submit" class="btn btn-primary mr-2" style="background: #83AB29; border: 1px #83AB29 solid;"><i class="fa fa-check"></i> Subir Archivo</button>
 				</div>
 			</form>
@@ -733,9 +733,9 @@ if (isset($principales)) {
 					</div>
 
 					<div class="form-group row">
-						<label class="col-2">* Seleccionar archivo</label>
-						<div class="col-6" >
-							<input type="file" name="archivo" accept="application/pdf, image/png, image/gif, image/jpeg, application/msword" required>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* Seleccionar archivo</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input type="file" class="form-control form-control-solid h-auto" name="archivo" accept="application/pdf, image/png, image/gif, image/jpeg, application/msword" required>
 						</div>
 					</div>
 
@@ -743,8 +743,8 @@ if (isset($principales)) {
 					if (!empty($datos['eoss'])) {
 					?>
 					<div class="form-group row">
-						<label class="col-2">Archivo cargado</label>
-						<div class="col-6">
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">Archivo cargado</label>
+						<div class="col-12 col-md-9 col-lg-6">
 							<a target="_blank" href="<?php echo STASIS; ?>/data/privada/archivos/<?php echo $datos['eoss']; ?>"><i class="fa fa-download"></i> <?php echo $datos['eoss']; ?></a>
 						</div>
 					</div>
@@ -755,7 +755,7 @@ if (isset($principales)) {
 
 				<div class="card-footer">
 					<input type="hidden" value="1" name="actualizarEoss" />
-					<a href="<?php echo STASIS; ?>" class="btn btn-secondary">Regresar</a>
+					<a href="<?php echo STASIS; ?>" class="btn btn-secondary mr-2">Regresar</a>
 					<button type="submit" class="btn btn-primary mr-2" style="background: #83AB29; border: 1px #83AB29 solid;"><i class="fa fa-check"></i> Subir Archivo</button>
 				</div>
 			</form>
@@ -778,9 +778,9 @@ if (isset($principales)) {
 					</div>
 
 					<div class="form-group row">
-						<label class="col-2">* Seleccionar archivo</label>
-						<div class="col-6" >
-							<input type="file" name="archivo" accept="application/pdf, image/png, image/gif, image/jpeg, application/msword" required>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* Seleccionar archivo</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input type="file" class="form-control form-control-solid h-auto" name="archivo" accept="application/pdf, image/png, image/gif, image/jpeg, application/msword" required>
 						</div>
 					</div>
 
@@ -788,8 +788,8 @@ if (isset($principales)) {
 					if (!empty($datos['pep'])) {
 					?>
 					<div class="form-group row">
-						<label class="col-2">Archivo cargado</label>
-						<div class="col-6">
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">Archivo cargado</label>
+						<div class="col-12 col-md-9 col-lg-6">
 							<a target="_blank" href="<?php echo STASIS; ?>/data/privada/archivos/<?php echo $datos['pep']; ?>"><i class="fa fa-download"></i> <?php echo $datos['pep']; ?></a>
 						</div>
 					</div>
@@ -800,7 +800,7 @@ if (isset($principales)) {
 
 				<div class="card-footer">
 					<input type="hidden" value="1" name="actualizarPep" />
-					<a href="<?php echo STASIS; ?>" class="btn btn-secondary">Regresar</a>
+					<a href="<?php echo STASIS; ?>" class="btn btn-secondary mr-2">Regresar</a>
 					<button type="submit" class="btn btn-primary mr-2" style="background: #83AB29; border: 1px #83AB29 solid;"><i class="fa fa-check"></i> Subir Archivo</button>
 				</div>
 			</form>
@@ -823,9 +823,9 @@ if (isset($principales)) {
 					</div>
 
 					<div class="form-group row">
-						<label class="col-2">* INE Anverso</label>
-						<div class="col-6" >
-							<input type="file" name="archivo_anverso" accept="application/pdf, image/png, image/gif, image/jpeg" required>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* INE Anverso</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input type="file" class="form-control form-control-solid h-auto" name="archivo_anverso" accept="application/pdf, image/png, image/gif, image/jpeg" required>
 						</div>
 					</div>
 
@@ -833,8 +833,8 @@ if (isset($principales)) {
 					if (!empty($datos['ine_anverso'])) {
 					?>
 					<div class="form-group row">
-						<label class="col-2">Archivo cargado</label>
-						<div class="col-6">
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">Archivo cargado</label>
+						<div class="col-12 col-md-9 col-lg-6">
 							<a target="_blank" href="<?php echo STASIS; ?>/data/privada/archivos/<?php echo $datos['ine_anverso']; ?>"><i class="fa fa-download"></i> <?php echo $datos['ine_anverso']; ?></a>
 						</div>
 					</div>
@@ -843,9 +843,9 @@ if (isset($principales)) {
 					?>
 
 					<div class="form-group row">
-						<label class="col-2">* INE Reverso</label>
-						<div class="col-6" >
-							<input type="file" name="archivo_reverso" accept="application/pdf, image/png, image/gif, image/jpeg" required>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* INE Reverso</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input type="file" class="form-control form-control-solid h-auto" name="archivo_reverso" accept="application/pdf, image/png, image/gif, image/jpeg" required>
 						</div>
 					</div>
 
@@ -853,8 +853,8 @@ if (isset($principales)) {
 					if (!empty($datos['ine_anverso'])) {
 					?>
 					<div class="form-group row">
-						<label class="col-2">Archivo cargado</label>
-						<div class="col-6">
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">Archivo cargado</label>
+						<div class="col-12 col-md-9 col-lg-6">
 							<a target="_blank" href="<?php echo STASIS; ?>/data/privada/archivos/<?php echo $datos['ine_anverso']; ?>"><i class="fa fa-download"></i> <?php echo $datos['ine_anverso']; ?></a>
 						</div>
 					</div>
@@ -865,7 +865,7 @@ if (isset($principales)) {
 
 				<div class="card-footer">
 					<input type="hidden" value="1" name="actualizarIne" />
-					<a href="<?php echo STASIS; ?>" class="btn btn-secondary">Regresar</a>
+					<a href="<?php echo STASIS; ?>" class="btn btn-secondary mr-2">Regresar</a>
 					<button type="submit" class="btn btn-primary mr-2" style="background: #83AB29; border: 1px #83AB29 solid;"><i class="fa fa-check"></i> Subir Archivo</button>
 				</div>
 			</form>
@@ -888,9 +888,9 @@ if (isset($principales)) {
 					</div>
 
 					<div class="form-group row">
-						<label class="col-2">* Seleccionar archivo</label>
-						<div class="col-6" >
-							<input type="file" name="archivo" accept="application/pdf, image/png, image/gif, image/jpeg, application/msword" required>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* Seleccionar archivo</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input type="file" class="form-control form-control-solid h-auto" name="archivo" accept="application/pdf, image/png, image/gif, image/jpeg, application/msword" required>
 						</div>
 					</div>
 
@@ -898,8 +898,8 @@ if (isset($principales)) {
 					if (!empty($datos['recom_sec_cons'])) {
 					?>
 					<div class="form-group row">
-						<label class="col-2">Archivo cargado</label>
-						<div class="col-6">
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">Archivo cargado</label>
+						<div class="col-12 col-md-9 col-lg-6">
 							<a target="_blank" href="<?php echo STASIS; ?>/data/privada/archivos/<?php echo $datos['recom_sec_cons']; ?>"><i class="fa fa-download"></i> <?php echo $datos['recom_sec_cons']; ?></a>
 						</div>
 					</div>
@@ -910,7 +910,7 @@ if (isset($principales)) {
 
 				<div class="card-footer">
 					<input type="hidden" value="1" name="actualizarRecom_sec_cons" />
-					<a href="<?php echo STASIS; ?>" class="btn btn-secondary">Regresar</a>
+					<a href="<?php echo STASIS; ?>" class="btn btn-secondary mr-2">Regresar</a>
 					<button type="submit" class="btn btn-primary mr-2" style="background: #83AB29; border: 1px #83AB29 solid;"><i class="fa fa-check"></i> Subir Archivo</button>
 				</div>
 			</form>
@@ -933,9 +933,9 @@ if (isset($principales)) {
 					</div>
 
 					<div class="form-group row">
-						<label class="col-2">* Seleccionar archivo</label>
-						<div class="col-6" >
-							<input type="file" name="archivo" accept="application/pdf, image/png, image/gif, image/jpeg, application/msword" required>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* Seleccionar archivo</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input type="file" class="form-control form-control-solid h-auto" name="archivo" accept="application/pdf, image/png, image/gif, image/jpeg, application/msword" required>
 						</div>
 					</div>
 
@@ -943,8 +943,8 @@ if (isset($principales)) {
 					if (!empty($datos['cat_trab_prev'])) {
 					?>
 					<div class="form-group row">
-						<label class="col-2">Archivo cargado</label>
-						<div class="col-6">
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">Archivo cargado</label>
+						<div class="col-12 col-md-9 col-lg-6">
 							<a target="_blank" href="<?php echo STASIS; ?>/data/privada/archivos/<?php echo $datos['cat_trab_prev']; ?>"><i class="fa fa-download"></i> <?php echo $datos['cat_trab_prev']; ?></a>
 						</div>
 					</div>
@@ -955,7 +955,7 @@ if (isset($principales)) {
 
 				<div class="card-footer">
 					<input type="hidden" value="1" name="actualizarCat_trab_prev" />
-					<a href="<?php echo STASIS; ?>" class="btn btn-secondary">Regresar</a>
+					<a href="<?php echo STASIS; ?>" class="btn btn-secondary mr-2">Regresar</a>
 					<button type="submit" class="btn btn-primary mr-2" style="background: #83AB29; border: 1px #83AB29 solid;"><i class="fa fa-check"></i> Subir Archivo</button>
 				</div>
 			</form>
@@ -978,9 +978,9 @@ if (isset($principales)) {
 					</div>
 
 					<div class="form-group row">
-						<label class="col-2">* Seleccionar archivo</label>
-						<div class="col-6" >
-							<input type="file" name="archivo" accept="application/pdf, image/png, image/gif, image/jpeg, application/msword" required>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* Seleccionar archivo</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input type="file" class="form-control form-control-solid h-auto" name="archivo" accept="application/pdf, image/png, image/gif, image/jpeg, application/msword" required>
 						</div>
 					</div>
 
@@ -988,8 +988,8 @@ if (isset($principales)) {
 					if (!empty($datos['firma_conform'])) {
 					?>
 					<div class="form-group row">
-						<label class="col-2">Archivo cargado</label>
-						<div class="col-6">
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">Archivo cargado</label>
+						<div class="col-12 col-md-9 col-lg-6">
 							<a target="_blank" href="<?php echo STASIS; ?>/data/privada/archivos/<?php echo $datos['firma_conform']; ?>"><i class="fa fa-download"></i> <?php echo $datos['firma_conform']; ?></a>
 						</div>
 					</div>
@@ -1000,7 +1000,7 @@ if (isset($principales)) {
 
 				<div class="card-footer">
 					<input type="hidden" value="1" name="actualizarFirma_conform" />
-					<a href="<?php echo STASIS; ?>" class="btn btn-secondary">Regresar</a>
+					<a href="<?php echo STASIS; ?>" class="btn btn-secondary mr-2">Regresar</a>
 					<button type="submit" class="btn btn-primary mr-2" style="background: #83AB29; border: 1px #83AB29 solid;"><i class="fa fa-check"></i> Subir Archivo</button>
 				</div>
 			</form>
@@ -1023,9 +1023,9 @@ if (isset($principales)) {
 					</div>
 
 					<div class="form-group row">
-						<label class="col-2">* Seleccionar archivo</label>
-						<div class="col-6" >
-							<input type="file" name="archivo" accept="application/pdf, image/png, image/gif, image/jpeg, application/msword" required>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* Seleccionar archivo</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input type="file" class="form-control form-control-solid h-auto" name="archivo" accept="application/pdf, image/png, image/gif, image/jpeg, application/msword" required>
 						</div>
 					</div>
 
@@ -1033,8 +1033,8 @@ if (isset($principales)) {
 					if (!empty($datos['firma_conform'])) {
 					?>
 					<div class="form-group row">
-						<label class="col-2">Archivo cargado</label>
-						<div class="col-6">
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">Archivo cargado</label>
+						<div class="col-12 col-md-9 col-lg-6">
 							<a target="_blank" href="<?php echo STASIS; ?>/data/privada/archivos/<?php echo $datos['firma_conform']; ?>"><i class="fa fa-download"></i> <?php echo $datos['firma_conform']; ?></a>
 						</div>
 					</div>
@@ -1045,7 +1045,7 @@ if (isset($principales)) {
 
 				<div class="card-footer">
 					<input type="hidden" value="1" name="actualizarFirma_conform" />
-					<a href="<?php echo STASIS; ?>" class="btn btn-secondary">Regresar</a>
+					<a href="<?php echo STASIS; ?>" class="btn btn-secondary mr-2">Regresar</a>
 					<button type="submit" class="btn btn-primary mr-2" style="background: #83AB29; border: 1px #83AB29 solid;"><i class="fa fa-check"></i> Subir Archivo</button>
 				</div>
 			</form>
@@ -1069,16 +1069,16 @@ if (isset($principales)) {
 					</div>
 
 					<div class="form-group row">
-						<label class="col-2">* Seleccionar archivo de Firma de las Reglas de Diseño</label>
-						<div class="col-6" >
-							<input type="file" name="archivo" accept="application/pdf, image/png, image/gif, image/jpeg, application/msword" required>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* Seleccionar archivo de Firma de las Reglas de Diseño</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input type="file" class="form-control form-control-solid h-auto" name="archivo" accept="application/pdf, image/png, image/gif, image/jpeg, application/msword" required>
 						</div>
 					</div>
 
 					<div class="form-group row">
-						<label class="col-2">* Seleccionar archivo Firma del Reglamento de Construcción</label>
-						<div class="col-6" >
-							<input type="file" name="archivo2" accept="application/pdf, image/png, image/gif, image/jpeg, application/msword" required>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* Seleccionar archivo Firma del Reglamento de Construcción</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input type="file" class="form-control form-control-solid h-auto" name="archivo2" accept="application/pdf, image/png, image/gif, image/jpeg, application/msword" required>
 						</div>
 					</div>
 
@@ -1086,8 +1086,8 @@ if (isset($principales)) {
 					if (!empty($datos['firma_reg_disen'])) {
 					?>
 					<div class="form-group row">
-						<label class="col-2">Archivo cargado</label>
-						<div class="col-6">
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">Archivo cargado</label>
+						<div class="col-12 col-md-9 col-lg-6">
 							<a target="_blank" href="<?php echo STASIS; ?>/data/privada/archivos/<?php echo $datos['firma_reg_disen']; ?>"><i class="fa fa-download"></i> <?php echo $datos['firma_reg_disen']; ?></a>
 						</div>
 					</div>
@@ -1099,8 +1099,8 @@ if (isset($principales)) {
 					if (!empty($datos['firma_reg_cons'])) {
 					?>
 					<div class="form-group row">
-						<label class="col-2">Archivo cargado</label>
-						<div class="col-6">
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">Archivo cargado</label>
+						<div class="col-12 col-md-9 col-lg-6">
 							<a target="_blank" href="<?php echo STASIS; ?>/data/privada/archivos/<?php echo $datos['firma_reg_cons']; ?>"><i class="fa fa-download"></i> <?php echo $datos['firma_reg_cons']; ?></a>
 						</div>
 					</div>
@@ -1111,7 +1111,7 @@ if (isset($principales)) {
 
 				<div class="card-footer">
 					<input type="hidden" value="1" name="actualizarFirma_reg_disen" />
-					<a href="<?php echo STASIS; ?>" class="btn btn-secondary">Regresar</a>
+					<a href="<?php echo STASIS; ?>" class="btn btn-secondary mr-2">Regresar</a>
 					<button type="submit" class="btn btn-primary mr-2" style="background: #83AB29; border: 1px #83AB29 solid;"><i class="fa fa-check"></i> Subir Archivo</button>
 				</div>
 			</form>
@@ -1134,9 +1134,9 @@ if (isset($principales)) {
 					</div>
 
 					<div class="form-group row">
-						<label class="col-2">* Seleccionar archivo</label>
-						<div class="col-6" >
-							<input type="file" name="archivo" accept="application/pdf, image/png, image/gif, image/jpeg, application/msword" required>
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">* Seleccionar archivo</label>
+						<div class="col-12 col-md-9 col-lg-6">
+							<input type="file" class="form-control form-control-solid h-auto" name="archivo" accept="application/pdf, image/png, image/gif, image/jpeg, application/msword" required>
 						</div>
 					</div>
 
@@ -1144,8 +1144,8 @@ if (isset($principales)) {
 					if (!empty($datos['repse'])) {
 					?>
 					<div class="form-group row">
-						<label class="col-2">Archivo cargado</label>
-						<div class="col-6">
+						<label class="col-12 col-md-3 col-lg-2 col-form-label">Archivo cargado</label>
+						<div class="col-12 col-md-9 col-lg-6">
 							<a target="_blank" href="<?php echo STASIS; ?>/data/privada/archivos/<?php echo $datos['repse']; ?>"><i class="fa fa-download"></i> <?php echo $datos['repse']; ?></a>
 						</div>
 					</div>
@@ -1156,7 +1156,7 @@ if (isset($principales)) {
 
 				<div class="card-footer">
 					<input type="hidden" value="1" name="actualizarRepse" />
-					<a href="<?php echo STASIS; ?>" class="btn btn-secondary">Regresar</a>
+					<a href="<?php echo STASIS; ?>" class="btn btn-secondary mr-2">Regresar</a>
 					<button type="submit" class="btn btn-primary mr-2" style="background: #83AB29; border: 1px #83AB29 solid;"><i class="fa fa-check"></i> Subir Archivo</button>
 				</div>
 			</form>
