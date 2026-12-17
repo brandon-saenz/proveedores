@@ -30,7 +30,7 @@ var content = {
 };
 
 // Base de los endpoints JSON de órdenes (mismo controlador Compras::ordenes)
-var URL_OC_API = 'https://saevalcas.mx/proveedores/compras/ordenes/';
+var URL_OC_API = STASIS+'/compras/ordenes/';
 
 document.addEventListener('DOMContentLoaded', function () {
     setterData();

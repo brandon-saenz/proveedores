@@ -409,11 +409,22 @@ final class Modelos_Compras_Ordenes extends Modelo {
 		if (!is_numeric($total) || (float) $total < 0) throw new InvalidArgumentException('No se pudo leer el total del CFDI.');
  
 		$emisor = $xp->query('//*[local-name()="Emisor"]')->item(0);
+
+        // Concepto original: descripción de cada partida tal como viene en el XML
+		$conceptos = array();
+		foreach ($xp->query('/*[local-name()="Comprobante"]/*[local-name()="Conceptos"]/*[local-name()="Concepto"]') as $nodo) {
+			$descripcion = trim($nodo->getAttribute('Descripcion'));
+			if ($descripcion !== '') $conceptos[] = $descripcion;
+		}
+
+        $receptor = $xp->query('//*[local-name()="Receptor"]')->item(0);
  
 		return array(
 			'uuid'        => $uuid,
 			'total'       => round((float) $total, 2),
 			'rfc_emisor'  => $emisor ? $emisor->getAttribute('Rfc') : '',
+            'concepto'    => implode(' | ', $conceptos),
+            'uso_cfdi' => $receptor ? strtoupper(trim($receptor->getAttribute('UsoCFDI'))) : '',
 		);
 	}
  

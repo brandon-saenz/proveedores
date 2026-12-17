@@ -117,6 +117,14 @@ final class Modelos_Compras_Ordenes extends Modelo {
 		$f['status'] = (int) $f['status'];
 		$f['num_refacturaciones'] = (int) $f['num_refacturaciones'];
 		$f['monto'] = $f['monto'] !== null ? number_format((float) $f['monto'], 2) : null;
+		foreach (array('importe_mxn', 'importe_usd', 'monto_parcialidad', 'importe_pagar_mxn', 'importe_pagar_usd') as $k) {
+			if (array_key_exists($k, $f)) $f[$k] = $f[$k] !== null ? number_format((float) $f[$k], 2) : null;
+		}
+		if (array_key_exists('es_parcialidad', $f)) $f['es_parcialidad'] = ((int) $f['es_parcialidad'] === 1);
+		if (!empty($f['fecha_vencimiento'])) {
+			$f['fecha_vencimiento_iso'] = $f['fecha_vencimiento'];                                   // Y-m-d (para inputs de fecha)
+			$f['fecha_vencimiento']     = date('d/m/Y', strtotime($f['fecha_vencimiento']));        // para mostrar
+		}
 		return $f;
 	}
 
@@ -183,6 +191,7 @@ final class Modelos_Compras_Ordenes extends Modelo {
 
 			$f = $this->sqlFactura(
 				"SELECT id, metodo_pago, forma_pago, moneda, status, archivo_pdf, archivo_xml, archivo_complemento, uuid_cfdi, monto,
+						importe_mxn, importe_usd, tipo_cambio, fecha_vencimiento, es_parcialidad, monto_parcialidad, importe_pagar_mxn, importe_pagar_usd,
 						motivo_refacturacion, num_refacturaciones
 				   FROM oc_facturas WHERE id_orden = ? AND id_sub_orden <=> ?",
 				array((int) $o['id'], $o['id_sub_orden'] > 0 ? (int) $o['id_sub_orden'] : null)
@@ -194,6 +203,7 @@ final class Modelos_Compras_Ordenes extends Modelo {
 			if (!$f && $o['id_sub_orden'] > 0) {
 				$g = $this->sqlFactura(
 					"SELECT id, metodo_pago, forma_pago, moneda, status, archivo_pdf, archivo_xml, archivo_complemento, uuid_cfdi, monto,
+							importe_mxn, importe_usd, tipo_cambio, fecha_vencimiento, es_parcialidad, monto_parcialidad, importe_pagar_mxn, importe_pagar_usd,
 							motivo_refacturacion, num_refacturaciones
 					   FROM oc_facturas WHERE id_orden = ? AND id_sub_orden IS NULL",
 					array((int) $o['id'])
@@ -265,9 +275,9 @@ final class Modelos_Compras_Ordenes extends Modelo {
 					throw new InvalidArgumentException('El PDF no es un archivo válido.');
 				}
 				$cfdi = $this->leerCfdi($xml['tmp']);
-				if (self::VALIDAR_TIPO_INGRESO && $cfdi['tipo'] !== 'I') {
-					throw new InvalidArgumentException('El XML debe ser una factura (CFDI de ingreso). Los complementos de pago se cargan desde la opción "Tipo de factura y complementos".');
-				}
+				// if (self::VALIDAR_TIPO_INGRESO && $cfdi['tipo'] !== 'I') {
+				// 	throw new InvalidArgumentException('El XML debe ser una factura (CFDI de ingreso). Los complementos de pago se cargan desde la opción "Tipo de factura y complementos".');
+				// }
 				if (!in_array($cfdi['metodo_pago'], array('PUE', 'PPD'), true)) {
 					throw new InvalidArgumentException('El CFDI no indica el método de pago (PUE o PPD).');
 				}
@@ -277,6 +287,9 @@ final class Modelos_Compras_Ordenes extends Modelo {
 					throw new InvalidArgumentException('El RFC emisor del XML no coincide con el RFC del proveedor de la orden.');
 				}
  
+				// Importes, vencimiento y parcialidad (se validan antes de mover los archivos al disco)
+				$pago = $this->datosPagoFactura($cfdi, $post);
+
 				// El mismo CFDI no puede usarse en otra OC (ni en otra sub-orden)
 				$dup = $this->sqlFactura(
 					"SELECT id FROM oc_facturas WHERE uuid_cfdi = ? AND id <> ? LIMIT 1",
@@ -293,16 +306,27 @@ final class Modelos_Compras_Ordenes extends Modelo {
 				if ($f) { // refacturación (status 3): regresa a pendiente
 					$this->sqlFactura(
 						"UPDATE oc_facturas
-						    SET archivo_pdf = ?, archivo_xml = ?, uuid_cfdi = ?, monto = ?, metodo_pago = ?, forma_pago = ?, moneda = ?,
+						    SET archivo_pdf = ?, archivo_xml = ?, uuid_cfdi = ?, monto = ?, metodo_pago = ?, forma_pago = ?, moneda = ?, uso_cfdi = ?, concepto = ?,
+						        importe_mxn = ?, importe_usd = ?, tipo_cambio = ?, fecha_vencimiento = ?, es_parcialidad = ?, monto_parcialidad = ?,
+						        importe_pagar_mxn = ?, importe_pagar_usd = ?,
 						        status = 1, num_refacturaciones = num_refacturaciones + 1, fecha_carga = NOW()
 						  WHERE id = ? AND status = 3",
-						array($nombrePdf, $nombreXml, $cfdi['uuid'], $cfdi['total'], $cfdi['metodo_pago'], $cfdi['forma_pago'] !== '' ? $cfdi['forma_pago'] : null, $cfdi['moneda'] !== '' ? $cfdi['moneda'] : null, (int) $f['id'])
+						array($nombrePdf, $nombreXml, $cfdi['uuid'], $cfdi['total'], $cfdi['metodo_pago'], $cfdi['forma_pago'] !== '' ? $cfdi['forma_pago'] : null, 
+                        $cfdi['moneda'] !== '' ? $cfdi['moneda'] : null, $cfdi['uso_cfdi'] !== '' ? $cfdi['uso_cfdi'] : null, $cfdi['concepto'] !== '' ? $cfdi['concepto'] : null,
+                        $pago['importe_mxn'], $pago['importe_usd'], $pago['tipo_cambio'], $pago['fecha_vencimiento'], $pago['es_parcialidad'], $pago['monto_parcialidad'],
+                        $pago['importe_pagar_mxn'], $pago['importe_pagar_usd'],
+                        (int) $f['id'])
 					);
 					$msj = 'Refacturación enviada. Quedó pendiente de pago.';
 				} else {
 					$this->sqlFactura(
-						"INSERT INTO oc_facturas (id_orden, id_sub_orden, archivo_pdf, archivo_xml, uuid_cfdi, monto, metodo_pago, forma_pago, moneda) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-						array((int) $o['id'], $idSubFactura, $nombrePdf, $nombreXml, $cfdi['uuid'], $cfdi['total'], $cfdi['metodo_pago'], $cfdi['forma_pago'] !== '' ? $cfdi['forma_pago'] : null, $cfdi['moneda'] !== '' ? $cfdi['moneda'] : null)
+						"INSERT INTO oc_facturas (id_orden, id_sub_orden, archivo_pdf, archivo_xml, uuid_cfdi, monto, metodo_pago, forma_pago, moneda, uso_cfdi, concepto,
+							importe_mxn, importe_usd, tipo_cambio, fecha_vencimiento, es_parcialidad, monto_parcialidad, importe_pagar_mxn, importe_pagar_usd)
+						 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+						array((int) $o['id'], $idSubFactura, $nombrePdf, $nombreXml, $cfdi['uuid'], $cfdi['total'], $cfdi['metodo_pago'], $cfdi['forma_pago'] !== '' ? $cfdi['forma_pago'] : null, $cfdi['moneda'] !== '' ? $cfdi['moneda'] : null,
+                        $cfdi['uso_cfdi'] !== '' ? $cfdi['uso_cfdi'] : null, $cfdi['concepto'] !== '' ? $cfdi['concepto'] : null,
+                        $pago['importe_mxn'], $pago['importe_usd'], $pago['tipo_cambio'], $pago['fecha_vencimiento'], $pago['es_parcialidad'], $pago['monto_parcialidad'],
+                        $pago['importe_pagar_mxn'], $pago['importe_pagar_usd'])
 					);
 					$msj = 'Factura cargada correctamente.';
 				}
@@ -433,6 +457,61 @@ final class Modelos_Compras_Ordenes extends Modelo {
 	}
  
 	/**
+	 * Importes de la factura y datos de pago, a partir del CFDI y de lo capturado en el formulario.
+	 * $post: fecha_vencimiento (Y-m-d, obligatoria), es_parcialidad (1/0), monto_parcialidad (en la moneda de la factura).
+	 * Solo se manejan facturas en MXN o USD; en USD el equivalente en MXN sale del TipoCambio del XML.
+	 * importe_pagar = monto de la parcialidad si es parcialidad; si no, el total de la factura.
+	 */
+	private function datosPagoFactura(array $cfdi, array $post) {
+		$moneda = $cfdi['moneda'];
+		$total  = round((float) $cfdi['total'], 2);
+		$tc     = $cfdi['tipo_cambio'];
+
+		if ($moneda !== 'MXN' && $moneda !== 'USD') {
+			throw new InvalidArgumentException('La factura debe estar en MXN o USD (moneda del CFDI: ' . ($moneda !== '' ? $moneda : 'sin moneda') . ').');
+		}
+		if ($moneda === 'USD' && ($tc === null || $tc <= 0)) {
+			throw new InvalidArgumentException('La factura está en USD pero el CFDI no trae el tipo de cambio.');
+		}
+
+		// Devuelve array(mxn, usd) de un monto expresado en la moneda de la factura
+		$convertir = function ($monto) use ($moneda, $tc) {
+			return $moneda === 'USD'
+				? array(round($monto * $tc, 2), round($monto, 2))
+				: array(round($monto, 2), null);
+		};
+
+		$fv = trim((string) ($post['fecha_vencimiento'] ?? ''));
+		$d  = DateTime::createFromFormat('Y-m-d', $fv);
+		if (!$d || $d->format('Y-m-d') !== $fv) throw new InvalidArgumentException('Indica la fecha de vencimiento de la factura.');
+
+		$esParc = in_array(strtolower(trim((string) ($post['es_parcialidad'] ?? ''))), array('1', 'si', 'sí', 'true', 'on'), true);
+		$montoParc = null;
+		if ($esParc) {
+			$raw = str_replace(array(',', '$', ' '), '', (string) ($post['monto_parcialidad'] ?? ''));
+			if (!is_numeric($raw) || (float) $raw <= 0) throw new InvalidArgumentException('Indica el monto de la parcialidad.');
+			$montoParc = round((float) $raw, 2);
+			if ($montoParc > $total + self::TOLERANCIA_SALDO) {
+				throw new InvalidArgumentException('El monto de la parcialidad no puede ser mayor al total de la factura ($' . number_format($total, 2) . ' ' . $moneda . ').');
+			}
+		}
+
+		list($impMxn, $impUsd) = $convertir($total);
+		list($pagMxn, $pagUsd) = $convertir($esParc ? $montoParc : $total);
+
+		return array(
+			'importe_mxn'       => $impMxn,
+			'importe_usd'       => $impUsd,
+			'tipo_cambio'       => $moneda === 'USD' ? $tc : null,
+			'fecha_vencimiento' => $fv,
+			'es_parcialidad'    => $esParc ? 1 : 0,
+			'monto_parcialidad' => $montoParc,
+			'importe_pagar_mxn' => $pagMxn,
+			'importe_pagar_usd' => $pagUsd,
+		);
+	}
+
+	/**
 	 * Lee un CFDI (sin red, sin entidades externas). Con $estricto = true exige UUID y Total
 	 * y devuelve array(uuid, total, rfc_emisor).
 	 */
@@ -463,6 +542,15 @@ final class Modelos_Compras_Ordenes extends Modelo {
 		if (!is_numeric($total) || (float) $total < 0) throw new InvalidArgumentException('No se pudo leer el total del CFDI.');
  
 		$emisor = $xp->query('//*[local-name()="Emisor"]')->item(0);
+
+        // Concepto original: descripción de cada partida tal como viene en el XML
+		$conceptos = array();
+		foreach ($xp->query('/*[local-name()="Comprobante"]/*[local-name()="Conceptos"]/*[local-name()="Concepto"]') as $nodo) {
+			$descripcion = trim($nodo->getAttribute('Descripcion'));
+			if ($descripcion !== '') $conceptos[] = $descripcion;
+		}
+
+        $receptor = $xp->query('//*[local-name()="Receptor"]')->item(0);
  
 		return array(
 			'uuid'        => $uuid,
@@ -472,6 +560,9 @@ final class Modelos_Compras_Ordenes extends Modelo {
 			'metodo_pago' => strtoupper(trim($comp->getAttribute('MetodoPago'))),         // PUE / PPD
 			'forma_pago'  => trim($comp->getAttribute('FormaPago')),                      // 99 = por definir (PPD)
 			'moneda'      => strtoupper(trim($comp->getAttribute('Moneda'))),
+			'tipo_cambio' => is_numeric($comp->getAttribute('TipoCambio')) ? (float) $comp->getAttribute('TipoCambio') : null,
+            'concepto'    => implode(' | ', $conceptos),
+            'uso_cfdi' => $receptor ? strtoupper(trim($receptor->getAttribute('UsoCFDI'))) : '',
 		);
 	}
  
