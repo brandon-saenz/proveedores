@@ -185,6 +185,23 @@ function setterData(){
         }
     }
     var intervalID = setInterval(inicializarKT, 100);
+
+    setTimeout(() => {
+        $(document).ready(function () {
+            $('[name="fecha_vencimiento"]').datepicker('destroy').datepicker({
+                dateFormat: 'dd/mm/yy',   // en jQuery UI "yy" = año de 4 dígitos
+                changeMonth: true,
+                changeYear: true,
+                minDate: 0,               // opcional: no permite fechas pasadas
+                dayNames: ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],
+                dayNamesMin: ['Do','Lu','Ma','Mi','Ju','Vi','Sá'],
+                monthNames: ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'],
+                monthNamesShort: ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'],
+                firstDay: 1,
+                showOtherMonths: true
+            });
+        });
+    }, 250);
 }
 
 function setTab(name){
@@ -758,6 +775,7 @@ function enviarFacturaOC(){
     }
 
     fd.append('tipo', 'factura');
+    fd.append('fecha_vencimiento', document.querySelector('[name="fecha_vencimiento"]').value);
     if (parseInt(facturaModal.sub, 10) > 0) fd.append('id_sub_orden', parseInt(facturaModal.sub, 10)); // respaldo, igual que en la URL
 
     var $btn = $('#btnGuardarFacturaOC');

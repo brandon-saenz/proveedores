@@ -109,6 +109,10 @@ $indicadoresArr = json_decode($indicadores, true);
                             </div>
                             <span class="form-text text-muted">Formato XML, máximo 5 MB. Se leerán el UUID, el total y el método de pago (PUE / PPD) del CFDI.</span>
                         </div>
+                        <div class="form-group">
+                            <label class="font-weight-bold">Fecha de Vencimiento <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" name="fecha_vencimiento" id="fecha_vencimiento" placeholder="Seleccionar Fecha" value="<?php echo date('d/m/Y');?>" readonly>
+                        </div>
                     </div>
                 </form>
 

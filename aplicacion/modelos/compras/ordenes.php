@@ -463,9 +463,11 @@ final class Modelos_Compras_Ordenes extends Modelo {
 	 * importe_pagar = monto de la parcialidad si es parcialidad; si no, el total de la factura.
 	 */
 	private function datosPagoFactura(array $cfdi, array $post) {
+        $config = Modelos_Contenedor::crearModelo('Config');
 		$moneda = $cfdi['moneda'];
 		$total  = round((float) $cfdi['total'], 2);
 		$tc     = $cfdi['tipo_cambio'];
+        $tc_base = $config->tipoCambio();
 
 		if ($moneda !== 'MXN' && $moneda !== 'USD') {
 			throw new InvalidArgumentException('La factura debe estar en MXN o USD (moneda del CFDI: ' . ($moneda !== '' ? $moneda : 'sin moneda') . ').');
@@ -475,15 +477,15 @@ final class Modelos_Compras_Ordenes extends Modelo {
 		}
 
 		// Devuelve array(mxn, usd) de un monto expresado en la moneda de la factura
-		$convertir = function ($monto) use ($moneda, $tc) {
+		$convertir = function ($monto) use ($moneda, $tc, $tc_base) {
 			return $moneda === 'USD'
 				? array(round($monto * $tc, 2), round($monto, 2))
-				: array(round($monto, 2), null);
+				: array(round($monto, 2), round($monto/$tc_base, 2));
 		};
 
 		$fv = trim((string) ($post['fecha_vencimiento'] ?? ''));
-		$d  = DateTime::createFromFormat('Y-m-d', $fv);
-		if (!$d || $d->format('Y-m-d') !== $fv) throw new InvalidArgumentException('Indica la fecha de vencimiento de la factura.');
+		$d  = DateTime::createFromFormat('d/m/Y', $fv);
+		if (!$d) throw new InvalidArgumentException('Indica la fecha de vencimiento de la factura.');
 
 		$esParc = in_array(strtolower(trim((string) ($post['es_parcialidad'] ?? ''))), array('1', 'si', 'sí', 'true', 'on'), true);
 		$montoParc = null;
@@ -502,8 +504,8 @@ final class Modelos_Compras_Ordenes extends Modelo {
 		return array(
 			'importe_mxn'       => $impMxn,
 			'importe_usd'       => $impUsd,
-			'tipo_cambio'       => $moneda === 'USD' ? $tc : null,
-			'fecha_vencimiento' => $fv,
+			'tipo_cambio'       => $moneda === 'USD' ? $tc : $tc_base,
+			'fecha_vencimiento' => $d->format('Y-m-d'),
 			'es_parcialidad'    => $esParc ? 1 : 0,
 			'monto_parcialidad' => $montoParc,
 			'importe_pagar_mxn' => $pagMxn,
